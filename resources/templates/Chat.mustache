@@ -2,7 +2,7 @@
 	<div id="chatContainer" role="dialog" class="cdx-dialog" aria-modal="true">
 		<div class="chat-header cdx-dialog__header cdx-dialog__header--default">
 			<div class="header-top-row">
-			<h2 class="cdx-dialog__header__title">{{headline}}</h2>
+			<h2 class="cdx-dialog__header__title">{{headline}}<span class="chat-header-ai-badge">AI</span></h2>
 			<div class="button-bar">
 				<div>
 					<button id="resizeChat" class="cdx-button cdx-button--icon-only cdx-button--weight-quiet" title="{{resize_button}}">
@@ -48,6 +48,9 @@
 					aria-hidden="true"
 				></span>
 			</button>
+		</div>
+		<div class="chat-disclaimers">
+			<p>{{ai_disclaimer}}</p>
 		</div>
 	</div>
 	<div id="restoreSessionMessage">
