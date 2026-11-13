@@ -16,7 +16,7 @@ export default class Source extends EventEmitter {
 	public constructor( data: SourceData, docRefId: number ) {
 		super();
 		this.title = this.getTitleFromIdentifier( data );
-		this.url = this.title.getUrl( '' );
+		this.url = this.title.getUrl();
 		this.docRefId = docRefId;
 	}
 
