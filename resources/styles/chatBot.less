@@ -225,6 +225,7 @@ body.chat-medium-content-wrapper {
 	button#sendMessage {
 		margin: @spacing-s;
 		width: 1.5rem;
+		min-height: 20px;
 	}
 
 	div#chatContainer {
@@ -246,6 +247,24 @@ body.chat-medium-content-wrapper {
 				flex-direction: row;
 				justify-content: space-between;
 				align-items: center;
+
+				.cdx-dialog__header__title {
+					display: inline-flex;
+					align-items: center;
+					gap: @spacing-xs;
+
+					.chat-header-ai-badge {
+						display: inline-block;
+						padding: 1px 6px;
+						border-radius: 4px;
+						background-color: #3e5389;
+						color: #fff;
+						font-size: 0.75em;
+						font-weight: bold;
+						line-height: 1.4;
+						text-transform: uppercase;
+					}
+				}
 
 				.button-bar {
 					flex: 1;

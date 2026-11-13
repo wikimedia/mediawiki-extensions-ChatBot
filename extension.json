@@ -241,7 +241,7 @@
 			"description": "Connection parameters for the chatbot service"
 		},
 		"ChatBotName": {
-			"value": "Wiki Bot",
+			"value": "Wiki Assistant",
 			"description": "Visible name of chatbot"
 		},
 		"ChatBotTokenLimit": {

@@ -72,5 +72,6 @@
 	"chatbot-instance-status-days-until-reset": "Message showing then the token limit will reset.\n$1 - number of days",
 	"chatbot-external-error-token-limit-reached": "Error message when token limit is reached",
 	"chatbot-config-enable-search-summary-label": "Label for checkbox to enable AI generated search summary",
-	"chatbot-config-enable-search-summary-help": "Help text for checkbox to enable AI generated search summary"
+	"chatbot-config-enable-search-summary-help": "Help text for checkbox to enable AI generated search summary",
+	"chatbot-ai-disclaimer": "Disclaimer text for AI generated answers, warning that they may contain errors"
 }
