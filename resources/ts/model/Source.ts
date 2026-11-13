@@ -51,7 +51,7 @@ export default class Source extends EventEmitter {
 		const clsString = `cdx-docs-link ${ classes }`;
 
 		const anchor = document.createElement( 'a' );
-		anchor.href = this.title.getUrl( '' );
+		anchor.href = this.title.getUrl();
 		anchor.title = this.title.getPrefixedText();
 		anchor.className = clsString;
 		anchor.textContent = text;
