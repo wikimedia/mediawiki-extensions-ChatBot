@@ -5,6 +5,14 @@ Make sure to install composer dependencies:
 
 Configure `$GLOBALS['wgChatBotService']['url']` in your `LocalSettings.php`;
 
+Build the frontend bundle (`resources/js/dist/hallowelt.chatbot.bundle.js`), which is not part of the repository:
+
+```sh
+npm install && npm run build
+```
+
+Without the bundle, the `ext.chatbot` module is not registered and the chat UI is not rendered.
+
 ## Direct responses
 
 If you want to get AI answer outside of chat, use
