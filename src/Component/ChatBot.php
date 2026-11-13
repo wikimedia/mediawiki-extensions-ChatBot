@@ -2,6 +2,7 @@
 
 namespace ChatBot\Component;
 
+use ChatBot\HookHandler\RegisterChatBotModule;
 use MediaWiki\Config\Config;
 use MediaWiki\Context\IContextSource;
 use MediaWiki\Html\TemplateParser;
@@ -27,7 +28,7 @@ class ChatBot extends Literal {
 	 */
 	public function getRequiredRLModules(): array {
 		return [
-			"ext.chatbot",
+			RegisterChatBotModule::MODULE_NAME,
 			"ext.chatbot.attention.seeker"
 		];
 	}
@@ -38,6 +39,10 @@ class ChatBot extends Literal {
 	public function shouldRender( IContextSource $context ): bool {
 		$chatBotServiceUrl = $context->getConfig()->get( 'ChatBotService' )['url'] ?? '';
 		if ( !$chatBotServiceUrl ) {
+			return false;
+		}
+		// Module is only registered if the frontend bundle has been built
+		if ( !$context->getOutput()->getResourceLoader()->isModuleRegistered( RegisterChatBotModule::MODULE_NAME ) ) {
 			return false;
 		}
 		if ( !$context->getUser()->isAllowed( 'read' ) ) {
