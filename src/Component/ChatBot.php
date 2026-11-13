@@ -83,6 +83,7 @@ class ChatBot extends Literal {
 			'banner_help_button' => Message::newFromKey( 'chatbot-banner-help-button' )->text(),
 			'banner_close_button' => Message::newFromKey( 'chatbot-banner-close-button' )->text(),
 			'disclaimer_footer' => Message::newFromKey( 'chatbot-footer-disclaimer' )->parse(),
+			'ai_disclaimer' => Message::newFromKey( 'chatbot-ai-disclaimer' )->text(),
 		] );
 	}
 }
