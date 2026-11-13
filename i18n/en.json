@@ -5,7 +5,7 @@
 		]
 	},
 	"chatbot-desc": "ChatBot",
-	"chatbot-headline-text": "Chatbot",
+	"chatbot-headline-text": "Wiki Assistant",
 	"chatbot-input-placeholder": "Send a message",
 	"chatbot-send-button-title": "Send",
 	"chatbot-export-button-title": "Export chat",
@@ -24,7 +24,7 @@
 	"chatbot-restore-session-text": "Restore session",
 	"chatbot-reference-list-button": "Show references",
 	"chatbot-answer-processing": "Answer is being processed",
-	"chatbot-greeting": "Hello, what can I help you with?",
+	"chatbot-greeting": "Hi, I'm an AI assistant. My answers are generated automatically and may contain errors. Please verify important information in the linked wiki pages. How can I help?",
 	"chatbot-api-error": "Error: $1",
 	"chatbot-api-load-error": "Error loading ChatBot: no connection",
 	"chatbot-api-stream-error": "Streaming is not supported on this server. Please change the setting in the configuration with the variable $GLOBALS['wgChatBotBackendStreamingSupport'].",
@@ -72,5 +72,6 @@
 	"chatbot-instance-status-days-until-reset": "Limit resets in {{PLURAL:$1|$1 day|$1 days}}.",
 	"chatbot-external-error-token-limit-reached": "Credit limit has been reached",
 	"chatbot-config-enable-search-summary-label": "Enable AI-generated search summary",
-	"chatbot-config-enable-search-summary-help": "Adds an AI-generated summary with relevant information about the search term"
+	"chatbot-config-enable-search-summary-help": "Adds an AI-generated summary with relevant information about the search term",
+	"chatbot-ai-disclaimer": "AI-generated answers may contain errors"
 }
