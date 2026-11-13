@@ -94,7 +94,8 @@
 		"PageSaveComplete": "observePrompts",
 		"MediaWikiServices": "scheduleLimitUpdate",
 		"MWStakeRunJobsTriggerRegisterHandlers": "scheduleLimitUpdate",
-		"SkinAfterContent": "common-user-interface"
+		"SkinAfterContent": "common-user-interface",
+		"ResourceLoaderRegisterModules": "registerChatBotModule"
 	},
 	"HookHandlers": {
 		"common-user-interface": {
@@ -102,6 +103,9 @@
 			"services": [
 				"MainConfig"
 			]
+		},
+		"registerChatBotModule": {
+			"class": "ChatBot\\HookHandler\\RegisterChatBotModule"
 		},
 		"setUserLoggedInFlag": {
 			"class": "ChatBot\\HookHandler\\SetUserLoggedInFlag"
@@ -122,59 +126,6 @@
 		"remoteExtPath": "ChatBot/resources"
 	},
 	"ResourceModules": {
-		"ext.chatbot": {
-			"scripts": [
-				"js/dist/hallowelt.chatbot.bundle.js"
-			],
-			"styles": [
-				"styles/chatBot.less"
-			],
-			"messages": [
-				"chatbot-greeting",
-				"chatbot-api-error",
-				"chatbot-api-load-error",
-				"chatbot-api-stream-error",
-				"chatbot-answer-processing",
-				"chatbot-missing-config",
-				"chatbot-api-references-not-found-error",
-				"chatbot-reference-list-button",
-				"chatbot-close-popup-info-label",
-				"chatbot-close-popup-close-and-export-btn-label",
-				"chatbot-close-popup-close-btn-label",
-				"chatbot-close-popup-cancel-btn-label",
-				"chatbot-export-popup-title",
-				"chatbot-export-popup-export-button",
-				"chatbot-export-popup-cancel-button",
-				"chatbot-export-popup-format-label",
-				"chatbot-close-popup-header",
-				"chatbot-export-error",
-				"chatbot-copy-to-clipboard",
-				"chatbot-attachments-popup-header",
-				"chatbot-reference-attachments",
-				"chatbot-all-documents-popup-header",
-				"chatbot-copy-button-title",
-				"chatbot-restore-session-text",
-				"chatbot-status-mode-side-by-side",
-				"chatbot-status-mode-normal",
-				"chatbot-status-mode-full-screen",
-				"chatbot-size-popup-title",
-				"chatbot-size-large-button-title",
-				"chatbot-size-medium-button-title",
-				"chatbot-size-small-button-title",
-				"chatbot-restore-error",
-				"chatbot-connection-error",
-				"chatbot-connection-error-final",
-				"chatbot-save-page-button-title",
-				"chatbot-save-page-saved-label",
-				"chatbot-save-page-resources-label",
-				"chatbot-api-error-topic-api-label",
-				"chatbot-external-error-token-limit-reached"
-			],
-			"dependencies": [
-				"mwstake.component.tokenAuthenticator",
-				"ext.chatbot.util"
-			]
-		},
 		"ext.chatbot.attention.seeker": {
 			"scripts": [
 				"js/ext.chatbot.attention.seeker.js"
