@@ -25,7 +25,7 @@ class MarkdownToWikitext {
 					// close fence
 					$code = trim( implode( "\n", $buffer ), "\n" );
 					if ( $fenceLang ) {
-						$out[] = "<pre><code class=\"language-" . $this->escapeAttr( $fenceLang ) . "\">" . $code . "</code></pre>";
+						$out[] = "<pre><code class=\"language-" . $this->escapeAttr( $fenceLang ) . "\">" . $code . "</code></pre>"; // phpcs:ignore Generic.Files.LineLength.TooLong
 					} else {
 						$out[] = "<pre><code>" . $code . "</code></pre>";
 					}
@@ -105,7 +105,7 @@ class MarkdownToWikitext {
 				$caption = $m[3] ?? '';
 				// treat as local file reference if not an absolute URL
 				if ( !preg_match( '/^[a-zA-Z][a-zA-Z0-9+\-.]*:\/\//', $src ) ) {
-					$out[] = "[[File:" . $src . ( $alt !== '' ? '|' . $alt : '' ) . ( $caption !== '' ? '|' . $caption : '' ) . "]]";
+					$out[] = "[[File:" . $src . ( $alt !== '' ? '|' . $alt : '' ) . ( $caption !== '' ? '|' . $caption : '' ) . "]]"; // phpcs:ignore Generic.Files.LineLength.TooLong
 				} else {
 					// external image -> HTML img
 					$attr = 'src="' . $this->escapeAttr( $src ) . '"';
@@ -153,7 +153,7 @@ class MarkdownToWikitext {
 		$text = preg_replace( '/~~(.+?)~~/s', '<s>$1</s>', $text );
 
 		// External links [label](http://...)
-		$text = preg_replace_callback( '/\[(.*?)\]\(\s*(https?:\/\/[^\s\)]+)(?:\s+"([^"]*)")?\s*\)/', static function ( $m ) {
+		$text = preg_replace_callback( '/\[(.*?)\]\(\s*(https?:\/\/[^\s\)]+)(?:\s+"([^"]*)")?\s*\)/', static function ( $m ) { // phpcs:ignore Generic.Files.LineLength.TooLong
 			$label = trim( $m[1] );
 			$url = $m[2];
 			if ( $label === '' || $label === $url ) {
