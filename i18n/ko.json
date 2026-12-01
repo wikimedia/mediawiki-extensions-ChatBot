@@ -6,7 +6,7 @@
 		]
 	},
 	"chatbot-desc": "챗봇",
-	"chatbot-headline-text": "챗봇",
+	"chatbot-headline-text": "위키 도우미",
 	"chatbot-input-placeholder": "메시지 보내기",
 	"chatbot-send-button-title": "보내기",
 	"chatbot-export-button-title": "채팅 내보내기",
@@ -25,7 +25,7 @@
 	"chatbot-restore-session-text": "세션 복구",
 	"chatbot-reference-list-button": "출처 보기",
 	"chatbot-answer-processing": "답변이 생성되고 있습니다",
-	"chatbot-greeting": "안녕하세요, 어떻게 도와드릴까요?",
+	"chatbot-greeting": "안녕하세요, 저는 AI 도우미입니다. 제 답변은 자동으로 생성되며 오류가 있을 수 있습니다. 링크된 위키 문서에서 중요한 정보를 확인해 주세요. 어떻게 도와드릴까요?",
 	"chatbot-api-error": "오류: $1",
 	"chatbot-api-load-error": "챗봇 로딩 오류: 연결이 없습니다",
 	"chatbot-api-stream-error": "이 서버에서 스트리밍이 지원되지 않습니다. 구성에서 변수 $GLOBALS['wgChatBotBackendStreamingSupport']의 설정을 변경해주세요.",
@@ -71,5 +71,6 @@
 	"chatbot-instance-status-days-until-reset": "제한은 $1{{PLURAL:$1|일}}마다 초기화됩니다.",
 	"chatbot-external-error-token-limit-reached": "크레딧 제한에 도달했습니다.",
 	"chatbot-config-enable-search-summary-label": "AI 생성된 검색 요약 기능을 활성화",
-	"chatbot-config-enable-search-summary-help": "검색어와 관련된 정보를 담은 AI 생성된 요약을 추가합니다"
+	"chatbot-config-enable-search-summary-help": "검색어와 관련된 정보를 담은 AI 생성된 요약을 추가합니다",
+	"chatbot-ai-disclaimer": "AI로 생성된 답변은 오류가 있을 수 있습니다"
 }

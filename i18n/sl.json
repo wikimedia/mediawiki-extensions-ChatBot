@@ -1,0 +1,10 @@
+{
+	"@metadata": {
+		"authors": [
+			"Eleassar"
+		]
+	},
+	"chatbot-headline-text": "Viki pomočnik",
+	"chatbot-greeting": "Pozdravljeni, sem UI-pomočnik. Moji odgovori se generirajo samodejno in lahko vsebujejo napake. Prosim, preverite pomembne informacije na povezanih viki straneh. Kako vam lahko pomagam?",
+	"chatbot-ai-disclaimer": "UI-generirani odgovori lahko vsebujejo napake"
+}

@@ -5,7 +5,7 @@
 		]
 	},
 	"chatbot-desc": "ChatBot",
-	"chatbot-headline-text": "Chatbot",
+	"chatbot-headline-text": "Wiki-Assistent",
 	"chatbot-input-placeholder": "Sende deine Nachricht",
 	"chatbot-send-button-title": "Absenden",
 	"chatbot-export-button-title": "Chat exportieren",
@@ -24,7 +24,7 @@
 	"chatbot-restore-session-text": "Sitzung wiederherstellen",
 	"chatbot-reference-list-button": "Genutzte Quellen einblenden",
 	"chatbot-answer-processing": "Antwort wird ermittelt",
-	"chatbot-greeting": "Hallo! Wie kann ich dir helfen?",
+	"chatbot-greeting": "Hallo, ich bin ein KI-Assistent. Meine Antworten werden automatisch generiert und können Fehler enthalten. Bitte überprüfe wichtige Informationen auf den verlinkten Wiki-Seiten. Wie kann ich dir helfen?",
 	"chatbot-api-error": "Fehler: $1",
 	"chatbot-api-load-error": "Fehler beim Laden des ChatBot: keine Verbindung",
 	"chatbot-api-stream-error": "Streaming wird auf diesem Server nicht unterstützt. Bitte die Konfiguration mit der Variable $GLOBALS['wgChatBotBackendStreamingSupport'] ändern.",
@@ -46,7 +46,7 @@
 	"chatbot-status-mode-side-by-side": "Ansichtsmodus Seite an Seite",
 	"chatbot-status-mode-normal": "Ansichtsmodus normal",
 	"chatbot-status-mode-full-screen": "Ansichtsmodus Vollbild",
-	"chatbot-footer-disclaimer": "Mit Nutzung des Chatbots stimme ich den [[Chatbot-FAQ|Nutzungsbedingungen]] zu.",
+	"chatbot-footer-disclaimer": "Durch die Nutzung des Chatbots akzeptiere ich [[Projekt:Chatbot FAQ|die Nutzungsbedingungen]].",
 	"chatbot-size-popup-title": "Chatbot-Größe ändern",
 	"chatbot-size-large-button-title": "Ansichtsmodus Vollbild auswählen",
 	"chatbot-size-medium-button-title": "Ansichtsmodus Seite an Seite auswählen",
@@ -69,5 +69,8 @@
 	"chatbot-instance-status-days-until-reset": "Das Limit setzt sich in {{PLURAL:$1|$1 Tag|$1 Tagen}} zurück.",
 	"chatbot-external-error-token-limit-reached": "Das Credit-Limit wurde erreicht",
 	"chatbot-config-enable-search-summary-label": "KI-generierte Suchzusammenfassung aktivieren",
-	"chatbot-config-enable-search-summary-help": "Fügt eine KI-generierte Zusammenfassung mit relevanten Informationen zum Suchbegriff hinzu"
+	"chatbot-config-enable-search-summary-help": "Fügt eine KI-generierte Zusammenfassung mit relevanten Informationen zum Suchbegriff hinzu",
+	"chatbot-api-references-not-found-error": "Referenzen $1 nicht in Dokumenten gefunden",
+	"chatbot-connection-error-final": "Keine Verbindung zum Chat-Server",
+	"chatbot-ai-disclaimer": "Die von KI erzeugten Antworten können Fehler enthalten"
 }
