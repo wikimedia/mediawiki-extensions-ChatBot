@@ -6,7 +6,7 @@
 		]
 	},
 	"chatbot-desc": "ChatBot",
-	"chatbot-headline-text": "聊天智能",
+	"chatbot-headline-text": "wiki助理",
 	"chatbot-input-placeholder": "发送消息",
 	"chatbot-send-button-title": "发送",
 	"chatbot-export-button-title": "导出聊天",
@@ -25,7 +25,7 @@
 	"chatbot-restore-session-text": "恢复会话",
 	"chatbot-reference-list-button": "显示参考资料",
 	"chatbot-answer-processing": "正在处理问题",
-	"chatbot-greeting": "你好，有什么可以帮到你的吗？",
+	"chatbot-greeting": "你好，我是一个AI助理。我的回答是自动生成的，可能包含错误。请在链接的wiki页面中核实重要信息。有什么可以帮到你的吗？",
 	"chatbot-api-error": "错误：$1",
 	"chatbot-api-load-error": "加载ChatBot错误：连接失败",
 	"chatbot-api-stream-error": "此服务器不支持流式传输。请在配置中更改变量$GLOBALS['wgChatBotBackendStreamingSupport'] 的设置。",
@@ -71,5 +71,6 @@
 	"chatbot-instance-status-days-until-reset": "限额重置时间为{{PLURAL:$1|$1天}}。",
 	"chatbot-external-error-token-limit-reached": "已达到积分限额",
 	"chatbot-config-enable-search-summary-label": "启用AI生成的搜索结果摘要",
-	"chatbot-config-enable-search-summary-help": "添加由AI生成的搜索词相关信息摘要"
+	"chatbot-config-enable-search-summary-help": "添加由AI生成的搜索词相关信息摘要",
+	"chatbot-ai-disclaimer": "AI生成的回答可能包含错误"
 }
