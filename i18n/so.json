@@ -5,7 +5,7 @@
 		]
 	},
 	"chatbot-desc": "ChatBot",
-	"chatbot-headline-text": "Chatbot",
+	"chatbot-headline-text": "Kaaliyaha Wiki",
 	"chatbot-input-placeholder": "Dir fariin",
 	"chatbot-send-button-title": "Dir",
 	"chatbot-export-button-title": "Dhoofi wada sheekaysiga",
@@ -24,7 +24,7 @@
 	"chatbot-restore-session-text": "Soo celi fadhiga",
 	"chatbot-reference-list-button": "Muuji tixraacyo",
 	"chatbot-answer-processing": "Jawaabta waa la farsamaynayaa",
-	"chatbot-greeting": "Salaan, maxaan kaa caawin karaa?",
+	"chatbot-greeting": "Salaan, waxaan ahay kaaliye sirdoon macmal ah. Jawaabahayga si toos ah ayaa loo soo saaraa, waxaana ku jiri kara khaladaad. Fadlan ka xaqiiji macluumaadka muhiimka ah bogagga wiki-ga ee xiriiriyeyaashu tilmaamayaan. Sideen kuu caawin karaa?",
 	"chatbot-api-error": "Khalad: $1",
 	"chatbot-api-load-error": "Khalad ayaa ka dhacay soo dejinta ChatBot: xiriir ma jiro",
 	"chatbot-api-stream-error": "Gudbinta xogta si toos ah laguma taageero adeeggan. Fadlan beddel dejinta adigoo adeegsanaya doorsoomaha $GLOBALS['wgChatBotBackendStreamingSupport'].",
@@ -70,5 +70,6 @@
 	"chatbot-instance-status-days-until-reset": "Xadku wuxuu dib u cusboonaanayaa {{PLURAL:$1|$1 maalin|$1 maalmood}} gudahood.",
 	"chatbot-external-error-token-limit-reached": "Xadka dhibcaha waa la gaaray",
 	"chatbot-config-enable-search-summary-label": "Daar soo koobidda raadinta ee ay AI soo saartay",
-	"chatbot-config-enable-search-summary-help": "Waxay ku darsataa soo koobid ay AI soo saartay oo leh macluumaad khuseeya oo ku saabsan erayga raadinta"
+	"chatbot-config-enable-search-summary-help": "Waxay ku darsataa soo koobid ay AI soo saartay oo leh macluumaad khuseeya oo ku saabsan erayga raadinta",
+	"chatbot-ai-disclaimer": "Jawaabaha ay AI-gu soo saarto waxay yeelan karaan khaladaad"
 }

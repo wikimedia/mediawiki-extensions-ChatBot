@@ -5,7 +5,7 @@
 		]
 	},
 	"chatbot-desc": "Виртуелен соговорник",
-	"chatbot-headline-text": "Виртуелен соговорник",
+	"chatbot-headline-text": "Википомошник",
 	"chatbot-input-placeholder": "Испрати порака",
 	"chatbot-send-button-title": "Испрати",
 	"chatbot-export-button-title": "Извези разговор",
@@ -24,7 +24,7 @@
 	"chatbot-restore-session-text": "Поврати седница",
 	"chatbot-reference-list-button": "Прикажи наводи",
 	"chatbot-answer-processing": "Одговорот се обработува",
-	"chatbot-greeting": "Здраво, како можам да ви помогнам?",
+	"chatbot-greeting": "Здраво, јас сум ВИ-помошник Моите одговорите се создаваат автоматски и може да содржат грешки. Проверувајте ги важните информации во поврзаните викистраници. Како можам да ви помогнам?",
 	"chatbot-api-error": "Грешка: $1",
 	"chatbot-api-load-error": "Грешка при вчитување на Виртуелниот соговорник: нема врска",
 	"chatbot-api-stream-error": "Емитувањето не е поддржано на овој опслужувач. Изменете ја поставката во нагодувањата со променливата $GLOBALS['wgChatBotBackendStreamingSupport'].",
@@ -70,5 +70,6 @@
 	"chatbot-instance-status-days-until-reset": "Границата се обновува за {{PLURAL:$1|$1 ден|$1 дена}}.",
 	"chatbot-external-error-token-limit-reached": "Достигната е границата на кредити",
 	"chatbot-config-enable-search-summary-label": "Овозможи резиме на пребарувањето создадено од ВИ",
-	"chatbot-config-enable-search-summary-help": "Додава резиме создадено со ВИ со релевантни информации за пребараното"
+	"chatbot-config-enable-search-summary-help": "Додава резиме создадено со ВИ со релевантни информации за пребараното",
+	"chatbot-ai-disclaimer": "Одговорите создадени со ВИ може да содржат грешки"
 }
