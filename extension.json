@@ -8,7 +8,7 @@
 	"url": "https://www.mediawiki.org/wiki/Extension:ChatBot",
 	"descriptionmsg": "chatbot-desc",
 	"requires": {
-		"MediaWiki": ">= 1.43.0",
+		"MediaWiki": ">= 1.47.0",
 		"extensions": {
 			"PDFCreator": ">= 1.0.0",
 			"WikiRAG": ">= 1.0.0"
