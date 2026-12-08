@@ -5,7 +5,7 @@
 		]
 	},
 	"chatbot-desc": "ChatBot",
-	"chatbot-headline-text": "Chatbot",
+	"chatbot-headline-text": "Wiki-Assistent",
 	"chatbot-input-placeholder": "E Message schécken",
 	"chatbot-send-button-title": "Schécken",
 	"chatbot-export-button-title": "Chat exportéieren",
@@ -20,7 +20,7 @@
 	"chatbot-banner-close-button": "Informatiounsbanner zoumaachen",
 	"chatbot-restore-session-text": "Sessioun restauréieren",
 	"chatbot-reference-list-button": "Referenze weisen",
-	"chatbot-greeting": "Moien, woubäi kann ech Iech hëllefen?",
+	"chatbot-greeting": "Moien, ech sinn e KI-Assistent. Meng Äntwerte ginn automatesch generéiert a kënne feelerhaft sinn. Iwwerpréift wichteg Informatioune wgl. op de verlinkte Wikisäiten. Wéi kann ech Iech hëllefen?",
 	"chatbot-api-error": "Feeler: $1",
 	"chatbot-missing-config": "Feeler beim Luede vun ChatBot: Konfiguratioun feelt",
 	"chatbot-pdf-title": "PDF-Export",

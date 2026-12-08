@@ -6,7 +6,7 @@
 		]
 	},
 	"chatbot-desc": "CzatBot",
-	"chatbot-headline-text": "ChatBot",
+	"chatbot-headline-text": "Asystent wiki",
 	"chatbot-input-placeholder": "Wyślij wiadomość",
 	"chatbot-send-button-title": "Wyślij",
 	"chatbot-export-button-title": "Eksportuj czat",
@@ -25,7 +25,7 @@
 	"chatbot-restore-session-text": "Przywróć sesję",
 	"chatbot-reference-list-button": "Pokaż odniesienia",
 	"chatbot-answer-processing": "Odpowiedź jest przetwarzana",
-	"chatbot-greeting": "Cześć, jak mogę Ci pomóc?",
+	"chatbot-greeting": "Cześć, jestem asystentem SI. Moje odpowiedzi są generowane automatycznie i mogą zawierać błędy. Sprawdzaj wszelkie ważne informacje na podanych stronach wiki. W czym mogę Ci pomóc?",
 	"chatbot-api-error": "Błąd: $1",
 	"chatbot-api-load-error": "Błąd wczytywania CzatBota: brak połączenia",
 	"chatbot-api-stream-error": "Ten serwer nie obsługuje funkcji strumieniowania. Zmień ustawienie w pliku konfiguracyjnym za pomocą zmiennej $GLOBALS['wgChatBotBackendStreamingSupport'].",
@@ -69,5 +69,6 @@
 	"chatbot-instance-status-limit-reached": "Osiągnięto limit.",
 	"chatbot-instance-status-days-until-reset": "Limit zresetuje się za {{PLURAL:$1|jeden dzień|$1 dni}}.",
 	"chatbot-config-enable-search-summary-label": "Włącz podsumowanie wyników wyszukiwania generowane przez SI",
-	"chatbot-config-enable-search-summary-help": "Dodaje wygenerowane przez SI podsumowanie zawierające istotne informacje na temat wyszukiwanego hasła"
+	"chatbot-config-enable-search-summary-help": "Dodaje wygenerowane przez SI podsumowanie zawierające istotne informacje na temat wyszukiwanego hasła",
+	"chatbot-ai-disclaimer": "Odpowiedzi wygenerowane przez SI mogą zawierać błędy"
 }
