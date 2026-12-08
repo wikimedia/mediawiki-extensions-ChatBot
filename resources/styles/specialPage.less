@@ -1,0 +1,86 @@
+@import 'chatBot.less';
+
+#chatbot-cnt {
+	width: 100%;
+
+	.oo-ui-tabPanelLayout {
+		padding: 20px 0 0 0;
+	}
+
+	.oo-ui-tabOptionWidget .chatbot-tab-number {
+		margin-left: 0.5rem;
+		padding: 4px 8px;
+		border-radius: 4px;
+		background-color: #dadde3;
+	}
+
+	.chatbot-task-run {
+		padding: 8px 0;
+		border-bottom: 1px solid #dadde3;
+
+		.chatbot-task-run-status {
+			margin-right: 0.5rem;
+			padding: 2px 8px;
+			border-radius: 4px;
+			background-color: #dadde3;
+			text-transform: capitalize;
+		}
+
+		&.chatbot-task-run-failed .chatbot-task-run-status {
+			background-color: #fee7e6;
+		}
+
+		&.chatbot-task-run-finished .chatbot-task-run-status {
+			background-color: #d5fdf4;
+		}
+
+		.chatbot-task-run-error {
+			margin-top: 4px;
+			color: #d33;
+		}
+
+		.chatbot-task-run-findings {
+			margin: 4px 0 0 1.2em;
+		}
+	}
+
+	.chatbot-task-prompt {
+		white-space: pre-wrap;
+	}
+
+	.chatbot-sessions-booklet,
+	.chatbot-tasks-booklet {
+		height: calc(100vh - calc(400px + var(--navbar-primary-height,1px)));
+		min-height: 220px;
+	}
+
+	.chatbot-task-panel {
+		.oo-ui-fieldLayout-header {
+			font-size: 1.2em;
+			font-weight: bold;
+		}
+	}
+}
+
+#chatbot-main {
+	height: calc(100vh - calc(400px + var(--navbar-primary-height,1px)));
+
+	#chat {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+		scrollbar-width: thin;
+		scrollbar-color: #d8d8d9 white;
+		height: inherit;
+		right: unset;
+		bottom: unset;
+
+		#chatContainer {
+			border: none;
+			box-shadow: none;
+			height: inherit;
+			max-width: 100%;
+			width: 100%;
+		}
+	}
+}

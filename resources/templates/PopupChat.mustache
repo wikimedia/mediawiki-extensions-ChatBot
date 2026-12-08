@@ -13,6 +13,14 @@
 					</button>
 				</div>
 				<div>
+					<button id="openInNewTab" class="cdx-button cdx-button--icon-only cdx-button--weight-quiet" title="{{open_in_new_tab_button}}">
+						<span
+							class="cdx-button__icon chat-btn-icon cdx-css-icon--open-sp"
+							aria-hidden="true"
+						></span>
+					</button>
+				</div>
+				<div>
 					<button id="minimizeChat" class="cdx-button cdx-button--action-default cdx-button--weight-quiet cdx-button--size-medium cdx-button--icon-only" title="{{minimize_button}}">
 						<span
 							class="cdx-button__icon chat-btn-icon cdx-css-icon--minimize"
@@ -41,13 +49,27 @@
 		</div>
 		<div id="followUpPanel" class="follow-up-options hidden"></div>
 		<div class="send-message-container cdx-text-area">
-			<textarea class="cdx-text-area__textarea" rows="3" id="messageInput" placeholder="{{input_placeholder}}"></textarea>
-			<button id="sendMessage" title="{{send_button}}" class="cdx-button cdx-button--icon-only cdx-button--weight-quiet cdx-text-area__icon cdx-text-area__end-icon">
-				<span
-					class="cdx-button__icon chat-btn-icon cdx-css-icon--send"
-					aria-hidden="true"
-				></span>
-			</button>
+			<div class="send-message-main-row">
+				<textarea class="cdx-text-area__textarea" rows="1" data-autogrow="true" id="messageInput" placeholder="{{input_placeholder}}"></textarea>
+				<button id="sendMessage" title="{{send_button}}" class="chat-message-action-button cdx-button cdx-button--icon-only cdx-button--weight-quiet">
+					<span
+						class="cdx-button__icon chat-btn-icon cdx-css-icon--send"
+						aria-hidden="true"
+					></span>
+				</button>
+			</div>
+			<div class="send-message-options-row">
+				<div id="modeSelector" class="chat-mode-selector" role="radiogroup" aria-label="{{mode_picker_title}}">
+					<button type="button" class="chat-mode-option selected" role="radio" aria-checked="true" data-mode="fast">
+						<span class="chat-mode-picker-icon chat-mode-picker-icon-search" aria-hidden="true"></span>
+						<span>{{search_mode_label}}</span>
+					</button>
+					<button type="button" class="chat-mode-option" role="radio" aria-checked="false" data-mode="agent">
+						<span class="chat-mode-picker-icon chat-mode-picker-icon-agent" aria-hidden="true"></span>
+						<span>{{agent_mode_label}}</span>
+					</button>
+				</div>
+			</div>
 		</div>
 		<div class="chat-disclaimers">
 			<p>{{ai_disclaimer}}</p>

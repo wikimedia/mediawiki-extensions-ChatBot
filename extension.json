@@ -11,7 +11,8 @@
 		"MediaWiki": ">= 1.47.0",
 		"extensions": {
 			"PDFCreator": ">= 1.0.0",
-			"WikiRAG": ">= 1.0.0"
+			"WikiRAG": ">= 1.0.0",
+			"OOJSPlus": ">= 4.0.0"
 		}
 	},
 	"MessagesDirs": {
@@ -24,6 +25,20 @@
 		"ChatBot\\Tests\\": "tests/phpunit/"
 	},
 	"attributes": {
+		"ChatBot": {
+			"AssistantPlugins": {},
+			"TaskTriggers": {
+				"page-create": {
+					"class": "ChatBot\\Task\\Trigger\\PageCreateTrigger"
+				},
+				"page-edit": {
+					"class": "ChatBot\\Task\\Trigger\\PageEditTrigger"
+				},
+				"schedule": {
+					"class": "ChatBot\\Task\\Trigger\\ScheduleTrigger"
+				}
+			}
+		},
 		"BlueSpicePrivacy": {
 			"CookieConsentNativeMWCookies": {
 				"chatbot_attention_tracker": {
@@ -95,9 +110,12 @@
 		"UserLoggedIn": "setUserLoggedInFlag",
 		"MakeGlobalVariablesScript": "setUserLoggedInFlag",
 		"PageSaveComplete": "observePrompts",
-		"MediaWikiServices": "scheduleLimitUpdate",
-		"SkinAfterContent": "common-user-interface",
-		"ResourceLoaderRegisterModules": "registerChatBotModule"
+		"ResourceLoaderRegisterModules": "registerChatBotModule",
+		"MediaWikiServices": [
+			"scheduleLimitUpdate",
+			"registerAiTaskSlotRole"
+		],
+		"SkinAfterContent": "common-user-interface"
 	},
 	"HookHandlers": {
 		"common-user-interface": {
@@ -116,6 +134,23 @@
 			"class": "ChatBot\\HookHandler\\PromptObserver",
 			"services": [
 				"WikiRAG.Scheduler"
+			]
+		},
+		"registerAiTaskSlotRole": {
+			"class": "ChatBot\\HookHandler\\RegisterAiTaskSlotRole"
+		}
+	},
+	"ContentHandlers": {
+		"aitask": {
+			"class": "ChatBot\\Content\\AiTaskContentHandler",
+			"services": [
+				"TitleFactory",
+				"ParserFactory",
+				"GlobalIdGenerator",
+				"LanguageNameUtils",
+				"LinkRenderer",
+				"MagicWordFactory",
+				"ParsoidParserFactory"
 			]
 		}
 	},
@@ -161,6 +196,110 @@
 			"dependencies": [
 				"mwstake.component.tokenAuthenticator"
 			]
+		},
+		"ext.chatbot.special": {
+			"scripts": [
+				"js/lib/marked.min.js",
+				"js/ui/SessionsBooklet.js",
+				"js/ui/AssistantTab/AssistantTab.js",
+				"js/ui/TaskPanel.js",
+				"js/ui/TaskDialog.js",
+				"js/ui/TasksBooklet.js",
+				"js/ui/AssistantTab/Tasks.js",
+				"js/ui/AssistantTab/Chats.js",
+				"js/ui/AssistantPanel.js",
+				"js/ext.chatbot.special.js"
+			],
+			"styles": [
+				"styles/specialPage.less"
+			],
+			"messages": [
+				"chatbot-greeting",
+				"chatbot-api-error",
+				"chatbot-api-load-error",
+				"chatbot-api-stream-error",
+				"chatbot-answer-processing",
+				"chatbot-prompt-confirm-button-label",
+				"chatbot-prompt-accept-option-label",
+				"chatbot-prompt-decline-option-label",
+				"chatbot-missing-config",
+				"chatbot-api-references-not-found-error",
+				"chatbot-reference-list-button",
+				"chatbot-close-popup-info-label",
+				"chatbot-close-popup-close-and-export-btn-label",
+				"chatbot-close-popup-close-btn-label",
+				"chatbot-close-popup-cancel-btn-label",
+				"chatbot-export-popup-title",
+				"chatbot-export-popup-export-button",
+				"chatbot-export-popup-cancel-button",
+				"chatbot-export-popup-format-label",
+				"chatbot-close-popup-header",
+				"chatbot-export-error",
+				"chatbot-copy-to-clipboard",
+				"chatbot-attachments-popup-header",
+				"chatbot-reference-attachments",
+				"chatbot-all-documents-popup-header",
+				"chatbot-copy-button-title",
+				"chatbot-restore-session-text",
+				"chatbot-status-mode-side-by-side",
+				"chatbot-status-mode-normal",
+				"chatbot-status-mode-full-screen",
+				"chatbot-size-popup-title",
+				"chatbot-size-large-button-title",
+				"chatbot-size-medium-button-title",
+				"chatbot-size-small-button-title",
+				"chatbot-restore-error",
+				"chatbot-connection-error",
+				"chatbot-connection-error-final",
+				"chatbot-save-page-button-title",
+				"chatbot-save-page-saved-label",
+				"chatbot-save-page-resources-label",
+				"chatbot-api-error-topic-api-label",
+				"chatbot-external-error-token-limit-reached",
+
+				"chatbot-ui-action-new-chat",
+				"chatbot-ui-action-delete-chat",
+				"chatbot-ui-tab-chats",
+				"chatbot-ui-tab-tasks",
+				"chatbot-session-unknown-label",
+				"chatbot-session-new-label",
+				"chatbot-session-delete-prompt",
+				"chatbot-ui-action-delete",
+				"chatbot-ui-action-cancel",
+				"chatbot-session-delete-error",
+				"chatbot-ui-action-new-task",
+				"chatbot-ui-action-delete-task",
+				"chatbot-ui-action-edit-task",
+				"chatbot-ui-action-run-task",
+				"chatbot-ui-context-pages-placeholder",
+				"chatbot-ui-action-save",
+				"chatbot-task-new-label",
+				"chatbot-task-field-name",
+				"chatbot-task-field-trigger",
+				"chatbot-task-field-prompt",
+				"chatbot-task-field-context-pages",
+				"chatbot-task-run-for-pages",
+				"chatbot-task-runs-label",
+				"chatbot-task-runs-loading",
+				"chatbot-task-runs-empty",
+				"chatbot-task-runs-error",
+				"chatbot-task-trigger-none",
+				"chatbot-task-save-invalid",
+				"chatbot-task-save-error",
+				"chatbot-task-load-error",
+				"chatbot-task-delete-prompt",
+				"chatbot-task-delete-error",
+				"chatbot-task-run-error",
+				"chatbot-task-reload-runs"
+			],
+			"dependencies": [
+				"ext.chatbot.util",
+				"oojs-ui",
+				"ext.oOJSPlus.managerPanel",
+				"ext.oOJSPlus.widgets",
+				"ext.forms.standalone",
+				"mediawiki.Title"
+			]
 		}
 	},
 	"RestRoutes": [
@@ -179,6 +318,35 @@
 			"path": "/chatbot/convert-md",
 			"method": "POST",
 			"class": "ChatBot\\Rest\\ConvertMarkdownToWikitextHandler"
+		},
+		{
+			"path": "/chatbot/task/list",
+			"method": "GET",
+			"class": "ChatBot\\Rest\\ListTasksHandler",
+			"services": [ "PermissionManager", "ChatBot.TaskManager", "ChatBot.TaskTriggerFactory" ]
+		},
+		{
+			"path": "/chatbot/task/save",
+			"method": "POST",
+			"class": "ChatBot\\Rest\\TaskSaveHandler",
+			"services": [ "PermissionManager", "TitleFactory", "ChatBot.TaskManager" ]
+		},
+		{
+			"path": "/chatbot/task/delete/{id}",
+			"method": "POST",
+			"class": "ChatBot\\Rest\\TaskDeleteHandler",
+			"services": [ "PermissionManager", "TitleFactory", "ChatBot.TaskManager" ]
+		},
+		{
+			"path": "/chatbot/task_trigger/list",
+			"method": "GET",
+			"class": "ChatBot\\Rest\\ListTaskTriggersHandler",
+			"services": [ "PermissionManager", "ChatBot.TaskTriggerFactory" ]
+		},
+		{
+			"path": "/chatbot/task/trigger/{triggerId}",
+			"method": "POST",
+			"class": "ChatBot\\Rest\\TriggerTaskHandler"
 		}
 	],
 	"ServiceWiringFiles": [
@@ -210,6 +378,12 @@
 		"ChatBotEnableSearchSummary": {
 			"value": true,
 			"description": "Whether to enable the feature that shows an AI-generated summary of the search results in the Search Center"
+		}
+	},
+	"SpecialPages": {
+		"WikiAssistant": {
+			"class": "ChatBot\\Special\\WikiAssistant",
+			"services": [ "ChatBot.PluginFactory", "TitleFactory", "PermissionManager" ]
 		}
 	},
 	"callback": "mwsInitComponents",

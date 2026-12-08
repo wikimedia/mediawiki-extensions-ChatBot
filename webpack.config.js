@@ -3,7 +3,8 @@ const path = require( 'path' );
 module.exports = {
 	mode: 'production',
 	entry: {
-		chatbot: './resources/ts/ChatBot.ts'
+		chatbot: './resources/ts/ChatBot.ts',
+		'chatbot-special': './resources/ts/SpecialPageChatBot.ts'
 	},
 	output: {
 		path: path.resolve( __dirname, 'resources/js/dist' ),

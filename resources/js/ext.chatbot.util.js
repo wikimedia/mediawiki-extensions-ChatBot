@@ -1,5 +1,6 @@
 ext = ext || {};
 ext.chatbot = ext.chatbot || {};
+ext.chatbot.ui = ext.chatbot.ui || {};
 
 const getServiceUrl = () => {
 	if ( !mw.config.get( 'chatBotServiceUrl' ) ) {
@@ -7,20 +8,66 @@ const getServiceUrl = () => {
 	}
 	return mw.config.get( 'chatBotServiceUrl' ).replace( /\/+$/, '' );
 };
-const makeServiceCall = async ( path, params ) => {
+const makeServiceCall = async ( path, params, method = 'GET' ) => {
 	params = params || {};
+	method = String( method ).toUpperCase();
+	if ( method !== 'GET' && method !== 'POST' ) {
+		throw new Error( 'ext.chatbot.util.makeServiceCall: Unsupported method "' + method + '"' );
+	}
 	const serviceUrl = getServiceUrl();
 	params.token = await mws.tokenAuthenticator.generateToken( true );
 
 	path = path.replace( /^\/+/, '' );
 	params.path = path;
 
-	await mw.loader.using( 'mediawiki.ForeignApi' );
+	let requestUrl = serviceUrl;
+	const options = {
+		method: method,
+		headers: { 'Content-Type': 'application/json' },
+		cache: 'no-store',
+		credentials: 'omit'
+	};
+	if ( method === 'GET' ) {
+		requestUrl += '/?' + new URLSearchParams( params ).toString();
+	} else {
+		options.body = JSON.stringify( params );
+	}
 
-	const api = new mw.ForeignApi( serviceUrl, {
-		anonymous: true
-	} );
-	return await api.get( params );
+	const response = await fetch( requestUrl, options );
+	if ( !response.ok ) {
+		let result = null;
+		try {
+			result = await response.json();
+		} catch ( e ) {
+			// Non-JSON error body
+		}
+		throw { code: response.status, result: result };
+	}
+	return response.json();
+};
+
+const callRest = async ( path, method, body ) => {
+	const options = {
+		method: method,
+		headers: { 'Content-Type': 'application/json' },
+		credentials: 'same-origin',
+		cache: 'no-store'
+	};
+	if ( method !== 'GET' ) {
+		await mw.loader.using( 'mediawiki.api' );
+		options.body = JSON.stringify( body );
+	}
+	const response = await fetch( mw.util.wikiScript( 'rest' ) + path, options );
+	if ( !response.ok ) {
+		let result = null;
+		try {
+			result = await response.json();
+		} catch ( e ) {
+			// Non-JSON error body
+		}
+		throw { code: response.status, result: result };
+	}
+	return response.json();
 };
 
 ext.chatbot.util = {
@@ -82,6 +129,7 @@ ext.chatbot.util = {
 		};
 	},
 	session: {
+		list: async () => makeServiceCall( '/get_user_sessions' ),
 		delete: async ( sessionId ) => makeServiceCall( '/delete_session', { session_id: sessionId } ),
 		get_topic: async ( sessionId ) => makeServiceCall( '/get_session_topic', { session_id: sessionId } ),
 		summarize: async ( sessionId ) => makeServiceCall( '/summarize_session', { session_id: sessionId } )
@@ -100,8 +148,27 @@ ext.chatbot.util = {
 			return json.wikitext;
 		}
 	},
+	task: {
+		list: async () => callRest( '/chatbot/task/list', 'GET' ),
+		save: async ( task ) => callRest( '/chatbot/task/save', 'POST', task ),
+		delete: async ( id ) => callRest( '/chatbot/task/delete/' + encodeURIComponent( id ), 'POST', {} ),
+		listTriggers: async () => callRest( '/chatbot/task_trigger/list', 'GET' ),
+
+		// AI service calls
+		manualTrigger: async ( taskId, params ) => makeServiceCall(
+			'/task/trigger', Object.assign( { task_id: taskId }, params ), 'POST'
+		),
+		getRuns: async ( taskId ) => makeServiceCall( '/task/runs', { task_id: taskId } ),
+		getRun: async ( runId ) => makeServiceCall( '/task/run', { task_run_id: runId } ),
+	},
 	getConfigItem: async ( item ) => {
 		const config = await require( './../config.json' );
 		return config[ item ] || null;
+	},
+	parseMarkdown: ( markdown ) => {
+		return marked.marked( markdown, { async: false } );
+	},
+	parseMarkdownAsync: async ( markdown ) => {
+		return marked.marked( markdown );
 	}
 };

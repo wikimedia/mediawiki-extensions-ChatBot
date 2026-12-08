@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+        id="Button"
+        width="20"
+        height="20"
+        viewBox="0 0 20 20"
+        version="1.1"
+        xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <style>
+            .cls-2 {
+            fill: none;
+            stroke: #3e5389;
+            stroke-width: 2px;
+            }
+
+            .cls-3 {
+            fill: #3e5389;
+            stroke: #3e5389;
+            stroke-linejoin: round;
+            }
+        </style>
+    </defs>
+    <path
+            class="cls-2"
+            d="M 10,1 H 3 A 2,2 0 0 0 1,3 V 17 a 2,2 0 0 0 2,2 H 17 a 2,2 0 0 0 2,-2 v -7"
+            id="Rahmen" />
+    <path
+            class="cls-2"
+            d="M 17.500,2.500 8.500,11.500"
+            id="Linie" />
+    <path
+            class="cls-3"
+            d="M 12,1 H 19 V 8 Z"
+            id="Pfeilspitze" />
+</svg>

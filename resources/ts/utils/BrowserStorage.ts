@@ -1,4 +1,4 @@
-import {ChatSizeMode} from "./Dom";
+import {ChatSizeMode} from "./PopupDom";
 
 declare const mw: any;
 

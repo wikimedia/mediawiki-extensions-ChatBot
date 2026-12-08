@@ -14,6 +14,7 @@ class ClientConfig {
 
 		return [
 			'searchSummaryEnabled' => $mainConfig->get( 'ChatBotEnableSearchSummary' ),
+			'connectionConfig' => $mainConfig->get( 'ChatBotService' ),
 		];
 	}
 }

@@ -9,9 +9,10 @@ import user from "types-mediawiki/mw/user";
 
 import MessageFactory from "./utils/MessageFactory";
 import Dom from "./utils/Dom";
+import PopupDom from "./utils/PopupDom";
 import MessageReceived from "./model/MessageReceived";
 import MessageParser from "./utils/MessageParser";
-import SessionManager, { ChatHistoryAiMessage, ChatHistoryMessage, Role } from "./SessionManager";
+import BrowserSessionManager, { ChatHistoryAiMessage, ChatHistoryMessage, Role } from "./BrowserSessionManager";
 import ChatbotApi from "./Api";
 import Message from "./model/Message";
 import Source, { SourceData } from "./model/Source";
@@ -26,7 +27,7 @@ export default class ChatBot {
 
 	private api: ChatbotApi;
 
-	private dom: Dom;
+	private dom: PopupDom;
 
 	public sessionId: string;
 
@@ -34,12 +35,12 @@ export default class ChatBot {
 
 	private messageFactory: MessageFactory;
 
-	private sessionManager: SessionManager;
+	private sessionManager: BrowserSessionManager;
 
 	public constructor(
 		serviceUrl: string
 	) {
-		this.dom = new Dom();
+		this.dom = new PopupDom();
 
 		if ( !serviceUrl ) {
 			this.throwError( mw.message( 'chatbot-missing-config' ).text() );
@@ -58,10 +59,12 @@ export default class ChatBot {
 		this.api.on( ChatbotApi.EVENT_SOCKET_MESSAGE, this.receiveMessage.bind( this ) );
 		this.api.on( ChatbotApi.STREAM_EVENT_DELTA, this.onStreamEventDelta.bind( this ) );
 		this.api.on( ChatbotApi.EVENT_STREAM_ERROR, this.onStreamError.bind( this ) );
+		this.api.on( ChatbotApi.PROMPT_EVENT, this.onPrompt.bind( this ) );
 
-		this.dom.on( Dom.EVENT_MINIMIZE_CHAT, () => this.api.disconnect() );
+		this.dom.on( PopupDom.EVENT_MINIMIZE_CHAT, () => this.api.disconnect() );
+		this.dom.on( PopupDom.EVENT_OPEN_IN_NEW_TAB, this.openInNewTab.bind( this ) );
 
-		this.sessionManager = new SessionManager( this.dom, this.api );
+		this.sessionManager = new BrowserSessionManager( this.dom, this.api );
 		// Events from MessageReceived buttons
 		this.sessionManager.on( MessageReceived.EVENT_EXPORT_REQUESTED, this.onMessageExportRequested.bind( this ) );
 	}
@@ -80,7 +83,7 @@ export default class ChatBot {
 		this.dom.disableSendMessages();
 		this.dom.setAnswerIsBeingProcessedMessage( true );
 
-		await this.api.sendMessage( message, this.sessionManager.sessionId );
+		await this.api.sendMessage( message, this.sessionManager.sessionId, this.dom.getMessageMode() );
 	}
 
 	public receiveMessage( message: ChatHistoryAiMessage ): void {
@@ -107,6 +110,23 @@ export default class ChatBot {
 		}
 
 		this.currentMessage.appendText( delta );
+	}
+
+	protected onPrompt( data ): void {
+		this.dom.setAnswerIsBeingProcessedMessage( false );
+		this.dom.enableSendMessages();
+
+		switch ( data.type ) {
+			case 'multiselect':
+				this.dom.renderMultiselect( data.label, data.options );
+				break;
+			case 'radio':
+				this.dom.renderRadio( data.label, data.options );
+				break;
+			default:
+				this.dom.renderFreeInput( data.label );
+				break;
+		}
 	}
 
 	private onStreamFinished(): void {
@@ -238,6 +258,27 @@ export default class ChatBot {
 		this.currentMessage.preventScrolling();
 	}
 
+	private openInNewTab(): void {
+		const specialPageUrl = ( mw as any ).util.getUrl( 'Special:WikiAssistant' );
+		const query = new URLSearchParams();
+		const runningSessionId = this.api.getRunningSessionId();
+
+		if ( runningSessionId !== null ) {
+			query.set( 'session_id', runningSessionId );
+		}
+
+		query.set( 'mode', this.dom.getMessageMode() );
+
+		const currentPage = mw.config.get( 'wgPageName' ) as string;
+		if ( currentPage ) {
+			query.set( 'page', currentPage );
+		}
+
+		const separator = specialPageUrl.includes( '?' ) ? '&' : '?';
+		const targetUrl = query.toString() ? `${ specialPageUrl }${ separator }${ query.toString() }` : specialPageUrl;
+		window.open( targetUrl, '_blank', 'noopener' );
+	}
+
 	private throwError( message: string, clearOld = false ): void {
 		const localized = mw.message( 'chatbot-external-error-' + message );
 		if ( localized.exists() ) {
@@ -249,6 +290,7 @@ export default class ChatBot {
 }
 
 function onReady() {
+
 	new ChatBot(
 		mw.config.get( 'chatBotServiceUrl' ) as string
 	);
@@ -257,5 +299,5 @@ function onReady() {
 if ( document.readyState !== "loading" ) {
 	onReady();
 } else {
-	document.addEventListener( "DOMContentLoaded", onReady );
+	document.addEventListener("DOMContentLoaded", onReady);
 }

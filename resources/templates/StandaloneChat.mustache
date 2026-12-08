@@ -1,0 +1,45 @@
+<div id="chat" role="region" aria-label="chatbot" style="display: none">
+	<div id="chatContainer" role="dialog" class="cdx-dialog" aria-modal="true">
+	<div class="chat-body cdx-dialog__body cdx-scrollable-container" id="chatBody"></div>
+	<div id="loadingIndicator" class="hidden">
+		<div class="spinner"></div>
+	</div>
+	<div class="chat-footer">
+		<div id="errorMessageContainer" role="alert">
+			<button id="dismissError" title="{{dismiss_error_button}}" class="cdx-button cdx-button--icon-only cdx-button--weight-quiet"></button>
+		</div>
+		<div id="followUpPanel" class="follow-up-options hidden"></div>
+		<div class="send-message-container cdx-text-area">
+			<div class="send-message-main-row">
+				<textarea class="cdx-text-area__textarea" rows="1" data-autogrow="true" id="messageInput" placeholder="{{input_placeholder}}"></textarea>
+				<button id="sendMessage" title="{{send_button}}" class="chat-message-action-button cdx-button cdx-button--icon-only cdx-button--weight-quiet">
+					<span
+						class="cdx-button__icon chat-btn-icon cdx-css-icon--send"
+						aria-hidden="true"
+					></span>
+				</button>
+			</div>
+			<div class="send-message-options-row">
+				<div id="modeSelector" class="chat-mode-selector" role="radiogroup" aria-label="{{mode_picker_title}}">
+					<button type="button" class="chat-mode-option selected" role="radio" aria-checked="true" data-mode="fast">
+						<span class="chat-mode-picker-icon chat-mode-picker-icon-search" aria-hidden="true"></span>
+						<span>{{search_mode_label}}</span>
+					</button>
+					<button type="button" class="chat-mode-option" role="radio" aria-checked="false" data-mode="agent">
+						<span class="chat-mode-picker-icon chat-mode-picker-icon-agent" aria-hidden="true"></span>
+						<span>{{agent_mode_label}}</span>
+					</button>
+				</div>
+				<div id="chatContextPicker" class="chat-context-picker"></div>
+			</div>
+		</div>
+		<div class="chat-disclaimers">
+			<p>{{ai_disclaimer}}</p>
+		</div>
+	</div>
+	<div id="restoreSessionMessage">
+		<div>{{restore_session}}</div>
+		<div class="spinner"></div>
+	</div>
+	</div>
+</div>

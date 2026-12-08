@@ -1,4 +1,5 @@
 import Dom from "./utils/Dom";
+import PopupDom from "./utils/PopupDom";
 import BrowserStorage from "./utils/BrowserStorage";
 import MessageFactory from "./utils/MessageFactory";
 import Message from "./model/Message";
@@ -23,7 +24,7 @@ export interface ChatHistoryAiMessage extends ChatHistoryMessage {
 	sources: SourceData[],
 }
 
-export default class SessionManager extends EventEmitter {
+export default class BrowserSessionManager extends EventEmitter {
 	public static readonly EVENT_LOAD_LAST_ANSWER: string = "loadLastAnswer";
 
 	private chatHistory: ChatHistoryMessage[] = [];
@@ -32,7 +33,7 @@ export default class SessionManager extends EventEmitter {
 
 	private messageFactory: MessageFactory;
 
-	private dom: Dom;
+	private dom: PopupDom;
 
 	private api: Api;
 
@@ -42,7 +43,7 @@ export default class SessionManager extends EventEmitter {
 
 	private messageList: MessageReceived[] = [];
 
-	public constructor( dom: Dom, api: Api ) {
+	public constructor( dom: PopupDom, api: Api ) {
 		super();
 
 		this.dom = dom;
@@ -58,9 +59,9 @@ export default class SessionManager extends EventEmitter {
 		} );
 		this.api.on( Api.EVENT_CONNECTED, this.onConnected.bind( this ) );
 		this.api.on( Api.EVENT_CONNECTION_ERROR, this.onConnectionError.bind( this ) );
-		this.dom.on( Dom.EVENT_OPEN_CHAT, this.restoreSession.bind( this ) );
-		this.dom.on( Dom.EVENT_MINIMIZE_CHAT, () => this.historyInitialized = false );
-		this.dom.on( Dom.EVENT_CLOSE_CHAT, this.clearSession.bind( this ) );
+		this.dom.on( PopupDom.EVENT_OPEN_CHAT, this.restoreSession.bind( this ) );
+		this.dom.on( PopupDom.EVENT_MINIMIZE_CHAT, () => this.historyInitialized = false );
+		this.dom.on( PopupDom.EVENT_CLOSE_CHAT, this.clearSession.bind( this ) );
 
 		this.init();
 	}

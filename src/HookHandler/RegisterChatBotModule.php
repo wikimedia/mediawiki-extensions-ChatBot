@@ -13,8 +13,10 @@ use MediaWiki\ResourceLoader\ResourceLoader;
  */
 class RegisterChatBotModule implements ResourceLoaderRegisterModulesHook {
 
-	public const MODULE_NAME = 'ext.chatbot';
+	public const POPUP_MODULE_NAME = 'ext.chatbot';
+	public const SPECIAL_PAGE_MODULE_NAME = 'ext.chatbot.special.dist';
 	private const BUNDLE_FILE = 'js/dist/hallowelt.chatbot.bundle.js';
+	private const SPECIAL_PAGE_BUNDLE_FILE = 'js/dist/hallowelt.chatbot-special.bundle.js';
 
 	/**
 	 * @inheritDoc
@@ -24,12 +26,12 @@ class RegisterChatBotModule implements ResourceLoaderRegisterModulesHook {
 		if ( !is_file( $localBasePath . '/' . static::BUNDLE_FILE ) ) {
 			LoggerFactory::getInstance( 'ChatBot' )->warning(
 				'Module {module} not registered: bundle {file} not found. Run "npm run build".',
-				[ 'module' => static::MODULE_NAME, 'file' => $localBasePath . '/' . static::BUNDLE_FILE ]
+				[ 'module' => static::POPUP_MODULE_NAME, 'file' => $localBasePath . '/' . static::BUNDLE_FILE ]
 			);
 			return;
 		}
 
-		$rl->register( static::MODULE_NAME, [
+		$rl->register( static::POPUP_MODULE_NAME, [
 			'localBasePath' => $localBasePath,
 			'remoteExtPath' => 'ChatBot/resources',
 			'scripts' => [
@@ -82,6 +84,25 @@ class RegisterChatBotModule implements ResourceLoaderRegisterModulesHook {
 			'dependencies' => [
 				'mwstake.component.tokenAuthenticator',
 				'ext.chatbot.util'
+			]
+		] );
+
+		if ( !is_file( $localBasePath . '/' . static::SPECIAL_PAGE_BUNDLE_FILE ) ) {
+			LoggerFactory::getInstance( 'ChatBot' )->warning(
+				'Module {module} not registered: bundle {file} not found. Run "npm run build".',
+				[
+					'module' => static::SPECIAL_PAGE_MODULE_NAME,
+					'file' => $localBasePath . '/' . static::SPECIAL_PAGE_BUNDLE_FILE
+				]
+			);
+			return;
+		}
+
+		$rl->register( 'ext.chatbot.special.dist', [
+			'localBasePath' => $localBasePath,
+			'remoteExtPath' => 'ChatBot/resources',
+			'scripts' => [
+				static::SPECIAL_PAGE_BUNDLE_FILE
 			]
 		] );
 	}

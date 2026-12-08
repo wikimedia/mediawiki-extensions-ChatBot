@@ -1,7 +1,7 @@
 import Message from "./Message";
 import Source, { SourceData } from "./Source";
 import MessageParser from "../utils/MessageParser";
-import { ChatHistoryAiMessage } from "../SessionManager";
+import { ChatHistoryAiMessage } from "../BrowserSessionManager";
 import SourceFactory from "../utils/SourceFactory";
 import Dom from "../utils/Dom";
 

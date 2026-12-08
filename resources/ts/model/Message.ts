@@ -60,6 +60,10 @@ export default class Message extends EventEmitter {
 		this.element.setAttribute( 'aria-label', label )
 	}
 
+	public appendToMessageContainer( element: HTMLElement ): void {
+		this.messageContainer.appendChild( element );
+	}
+
 	public scrollToBottom(): void {
 		if ( this.preventScroll ) {
 			return;

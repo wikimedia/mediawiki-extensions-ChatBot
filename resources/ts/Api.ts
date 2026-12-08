@@ -1,5 +1,5 @@
 import EventEmitter from "events";
-import { ChatHistoryAiMessage, ChatHistoryMessage, Role } from "./SessionManager";
+import { ChatHistoryAiMessage, ChatHistoryMessage, Role } from "./BrowserSessionManager";
 import { SourceData } from "./model/Source";
 
 declare const mw: any;
@@ -33,6 +33,8 @@ export default class Api extends EventEmitter {
 
 	public static readonly EVENT_SOCKET_CLOSED = 'socket-close';
 
+	public static readonly PROMPT_EVENT = 'prompt-event';
+
 	private readonly serviceUrl: string;
 
 	private socket: WebSocket;
@@ -43,7 +45,7 @@ export default class Api extends EventEmitter {
 
 	private streamMetadata = {};
 
-	private runningSessionId = null;
+	private runningSessionId: string | null = null;
 
 	private connectionTimer = null;
 
@@ -57,6 +59,23 @@ export default class Api extends EventEmitter {
 		super();
 
 		this.serviceUrl = serviceUrl;
+	}
+
+	private static normalizePrompt( data: any ): any {
+		let payload = data.metadata ?? data.prompt ?? data;
+		if ( typeof payload === 'string' ) {
+			try {
+				payload = JSON.parse( payload );
+			} catch ( e ) {
+				payload = { type: 'free', label: payload };
+			}
+		}
+		payload = payload || {};
+		return {
+			type: String( payload.type || data.promptType || 'free' ).toLowerCase(),
+			label: payload.label ?? payload.message ?? payload.text ?? data.message ?? '',
+			options: payload.options ?? payload.choices ?? []
+		};
 	}
 
 	public async connect( sessionId ): Promise<void> {
@@ -150,6 +169,12 @@ export default class Api extends EventEmitter {
 			return;
 		}
 
+		if ( data.eventType === 'prompt' ) {
+			console.debug( 'ChatBot: prompt received', data );
+			this.emit( Api.PROMPT_EVENT, Api.normalizePrompt( data ) );
+			return;
+		}
+
 		if ( data.eventType === 'metadata' ) {
 			// This is a metadata packet, containing session_id and other metadata, happens at the end of the stream
 			this.streamMetadata[ data.streamId ] = data.metadata;
@@ -183,14 +208,20 @@ export default class Api extends EventEmitter {
 		return mws.tokenAuthenticator.generateToken( true );
 	}
 
-	public async sendMessage( query: string, sessionId: string ) {
+	public async sendMessage( query: string, sessionId: string, mode: string = 'fast', contextPages: string[] = [] ) {
 		if ( this.socket && this.socket.readyState === WebSocket.OPEN ) {
 			this.socket.send( JSON.stringify( {
 				action: 'message',
 				msg: query,
-				session_id: sessionId
+				session_id: sessionId,
+				mode: mode,
+				context: contextPages
 			} ) );
 		}
+	}
+
+	public getRunningSessionId(): string | null {
+		return this.runningSessionId;
 	}
 
 	private processQueryAnswer( response: ChatResponse ): ChatHistoryAiMessage {
@@ -225,6 +256,11 @@ export default class Api extends EventEmitter {
 	public async deleteSession( sessionId: string ): Promise<void> {
 		this.runningSessionId = null;
 		await ext.chatbot.util.session.delete( sessionId )
+	}
+
+	public async listSessions(): Promise<object> {
+		return await ext.chatbot.util.session.list();
+
 	}
 
 	private async downloadChatHistoryPdf( chatHistory: ChatHistoryMessage[], filename: string ): Promise<void> {

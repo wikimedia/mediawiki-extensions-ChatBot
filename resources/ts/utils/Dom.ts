@@ -1,26 +1,17 @@
 import EventEmitter from "events";
-import ClosePopup from "../model/ClosePopup";
 import Message from "../model/Message";
-import BrowserStorage from "./BrowserStorage";
 import Accessibility from "./Accessibility";
-import SizePopup from "../model/SizePopup";
+import {Role} from "../BrowserSessionManager";
 
 declare const mw: any;
-declare const blueSpiceDiscovery: any;
 declare const discovery_cookie: any;
 
-export enum ChatSizeMode {
-	Small = "small",
-	Medium = "medium",
-	Large = "large"
+export interface PromptOption {
+	data: string,
+	label: string
 }
 
 export default class Dom extends EventEmitter {
-	public static readonly EVENT_OPEN_CHAT: string = "openChat";
-
-	public static readonly EVENT_CLOSE_CHAT: string = "closeChat";
-
-	public static readonly EVENT_MINIMIZE_CHAT: string = "minimizeChat";
 
 	public static readonly EVENT_SEND_MESSAGE: string = "sendMessage";
 
@@ -28,58 +19,42 @@ export default class Dom extends EventEmitter {
 
 	public static readonly EVENT_FOLLOWUP: string = "followup";
 
-	private chat: HTMLElement;
+	protected chat: HTMLElement;
 
-	private chatBody: HTMLElement;
+	protected chatBody: HTMLElement;
 
-	private followUpPanel: HTMLElement;
+	protected followUpPanel: HTMLElement;
 
-	private restoreSessionMessage: HTMLElement;
+	protected restoreSessionMessage: HTMLElement;
 
-	private chatContainer: HTMLElement;
+	protected chatContainer: HTMLElement;
 
-	private statusMessageContainer: HTMLElement;
+	protected statusMessageContainer: HTMLElement;
 
-	private errorMessageContainer: HTMLElement;
+	protected errorMessageContainer: HTMLElement;
 
-	private dismissErrorButton: HTMLElement;
+	protected dismissErrorButton: HTMLElement;
 
-	private sendButton: HTMLButtonElement;
+	protected sendButton: HTMLButtonElement;
 
-	private maximizeButton: HTMLButtonElement;
+	protected messageInput: HTMLInputElement;
 
-	private minimizeButton: HTMLButtonElement;
+	protected answerProcessingMessage: HTMLElement;
 
-	private resizeButton: HTMLButtonElement;
+	protected loadingIndicator: HTMLElement;
 
-	private closeButton: HTMLButtonElement;
+	protected chatBanner: HTMLElement;
 
-	private mediumSizeContentWrapper: HTMLElement;
+	protected selectedMessageMode = 'fast';
 
-	private messageInput: HTMLInputElement;
+	protected accessibility: Accessibility;
 
-	private answerProcessingMessage: HTMLElement;
-
-	private loadingIndicator: HTMLElement;
-
-	private chatBanner: HTMLElement;
-
-	private closeDialog: ClosePopup;
-
-	private resizeDialog: SizePopup;
-
-	private mode: ChatSizeMode;
-
-	private browserStorage: BrowserStorage;
-
-	private accessibility: Accessibility;
+	private promptInputNameSuffix = 0;
 
 	public constructor() {
 		super();
-		this.browserStorage = new BrowserStorage();
 		this.initDomElements();
 		this.accessibility = new Accessibility( this.statusMessageContainer, this.chatContainer )
-		this.mode = ChatSizeMode.Small;
 	}
 
 	public appendMessage( message: Message ): void {
@@ -88,10 +63,6 @@ export default class Dom extends EventEmitter {
 
 	public unappendMessage( message: Message ): void {
 		this.chatBody.removeChild( message.element );
-	}
-
-	public appendError( error: string ): void {
-
 	}
 
 	public disableSendMessages(): void {
@@ -105,8 +76,7 @@ export default class Dom extends EventEmitter {
 
 		this.messageInput.focus();
 
-		this.messageInput.style.height = 'auto';
-		this.messageInput.style.height = Math.min( this.messageInput.scrollHeight, 140 ) + 'px';
+		this.resizeMessageInput();
 	}
 
 	public displayErrorMessage( message: string, clearOld = false ): void {
@@ -136,6 +106,25 @@ export default class Dom extends EventEmitter {
 
 	public clearMessageInput(): void {
 		this.messageInput.value = '';
+		this.resizeMessageInput();
+	}
+
+	public setMessageMode( mode: string ): void {
+		this.selectedMessageMode = mode;
+		const selector = document.getElementById( 'modeSelector' );
+		if ( !selector ) {
+			return;
+		}
+		selector.querySelectorAll<HTMLElement>( '[data-mode]' ).forEach( ( option ) => {
+			const active = option.dataset.mode === mode;
+			option.classList.toggle( 'selected', active );
+			option.setAttribute( 'aria-checked', active ? 'true' : 'false' );
+		} );
+	}
+
+	private resizeMessageInput(): void {
+		this.messageInput.style.height = 'auto';
+		this.messageInput.style.height = Math.min( this.messageInput.scrollHeight, 140 ) + 'px';
 	}
 
 	public showLoadingIndicator(): void {
@@ -162,9 +151,26 @@ export default class Dom extends EventEmitter {
 		this.clearFollowUpOptions();
 	}
 
+	public getMessageMode(): string {
+		return this.selectedMessageMode;
+	}
+
 	public getChatBody(): HTMLElement {
 		return this.chatBody;
 	}
+
+	public toggleChat(): void {
+	}
+
+	public maximizeChat(): void {
+	}
+
+	public minimizeChat(): void {
+	}
+
+	public setChatButtonActive( _isActive: boolean ): void {
+	}
+
 
 	public setAnswerIsBeingProcessedMessage( show: boolean ) {
 		if ( show ) {
@@ -177,94 +183,9 @@ export default class Dom extends EventEmitter {
 			return
 		}
 
-		this.answerProcessingMessage.remove();
-	}
-
-	public toggleChat(): void {
-		if ( this.chatContainer.classList.contains( 'hidden' ) ) {
-			this.maximizeChat();
-			return;
+		if ( this.answerProcessingMessage ) {
+			this.answerProcessingMessage.remove();
 		}
-		this.minimizeChat();
-	}
-
-	public maximizeChat(): void {
-		this.chatContainer.classList.remove( 'hidden' );
-		//this.maximizeButton.classList.add( 'hidden' );
-		this.emit( Dom.EVENT_OPEN_CHAT );
-		// TODO: Remove if possible to attach to event fired above
-		const event = new Event( Dom.EVENT_OPEN_CHAT );
-		window.dispatchEvent( event );
-		this.browserStorage.setMaximized();
-		this.accessibility.enableFocusTrap( this.resizeButton, this.sendButton );
-	}
-
-	public minimizeChat(): void {
-		this.chatContainer.classList.add( 'hidden' );
-		this.maximizeButton.classList.remove( 'hidden' );
-		this.clearChat();
-		this.setMode( ChatSizeMode.Small );
-		this.browserStorage.unsetMaximized();
-
-		this.emit( Dom.EVENT_MINIMIZE_CHAT );
-		// TODO: Remove is possible to attach to event fired above
-		const event = new Event( Dom.EVENT_MINIMIZE_CHAT );
-		window.dispatchEvent( event );
-		this.accessibility.disableFocusTrap();
-	}
-
-	public setChatButtonActive( isActive: boolean ): void {
-		if ( isActive ) {
-			this.maximizeButton.classList.add( 'active' );
-		} else {
-			this.maximizeButton.classList.remove( 'active' );
-		}
-	}
-
-	public setMode( mode: ChatSizeMode ): void {
-		if ( this.mode === mode ) {
-			return;
-		}
-
-		this.browserStorage.setMode( mode );
-
-		if ( window.hasOwnProperty( 'blueSpiceDiscovery' ) && mode !== ChatSizeMode.Small ) {
-			this.preserveSidebarState();
-			blueSpiceDiscovery.ui.hideSidebarPrimary();
-			blueSpiceDiscovery.ui.hideSidebarSecondary();
-		}
-
-		if ( mode === ChatSizeMode.Medium ) {
-			this.chat.classList.add( 'medium' );
-			this.chat.classList.remove( 'large' );
-			this.mode = ChatSizeMode.Medium;
-			this.toggleContentAndChatSideBySide( true );
-			document.body.style.overflow = 'auto';
-			this.accessibility.setStatus( mw.message( 'chatbot-status-mode-side-by-side' ).text() );
-
-			return;
-		}
-
-		if ( mode === ChatSizeMode.Small ) {
-			if ( window.hasOwnProperty( 'blueSpiceDiscovery' ) ) {
-				this.restoreSidebarState();
-			}
-			this.toggleContentAndChatSideBySide( false );
-			this.chat.classList.remove( 'medium' );
-			this.chat.classList.remove( 'large' );
-			document.body.style.overflow = 'auto';
-			this.mode = ChatSizeMode.Small;
-			this.accessibility.setStatus( mw.message( 'chatbot-status-mode-normal' ).text() );
-
-			return;
-		}
-
-		this.toggleContentAndChatSideBySide( false );
-		this.chat.classList.remove( 'medium' );
-		this.chat.classList.add( 'large' );
-		document.body.style.overflow = 'hidden';
-		this.mode = ChatSizeMode.Large;
-		this.accessibility.setStatus( mw.message( 'chatbot-status-mode-full-screen' ).text() );
 	}
 
 	public showFollowUpOptions( followUps: string[] ): void {
@@ -293,7 +214,22 @@ export default class Dom extends EventEmitter {
 		this.followUpPanel.innerHTML = '';
 	}
 
-	private preserveSidebarState(): void {
+	public renderMultiselect( label: string, options: unknown[] = [] ): void {
+		this.renderPromptSelection( label, options, 'multiple' );
+	}
+
+	public renderRadio( label: string, options: unknown[] = [] ): void {
+		this.renderPromptSelection( label, options, 'single' );
+	}
+
+	public renderFreeInput( label: string ): void {
+		const message = new Message( label, new Date().toISOString() );
+		message.addClass( 'received' );
+		this.appendMessage( message );
+		message.scrollToBottom();
+	}
+
+	protected preserveSidebarState(): void {
 		const preserve_obj = {};
 
 		const sbPriState = discovery_cookie.get( 'sb-pri-cnt' );
@@ -308,25 +244,100 @@ export default class Dom extends EventEmitter {
 		);
 	}
 
-	private restoreSidebarState(): void {
-		const preserve = discovery_cookie.get( 'chatbotPreserve' );
-		let preserve_obj = {};
-		if ( preserve ) {
-			preserve_obj = JSON.parse( preserve );
-
-			for ( const id in preserve_obj ) {
-				const sbState = discovery_cookie.get( id );
-				if ( sbState === 'false' ) {
-					blueSpiceDiscovery.ui.toggleSidebar( id, preserve_obj[ id ] );
-				} else {
-					blueSpiceDiscovery.ui.toggleSidebar( id, sbState );
-				}
-			}
-		}
-	}
-
 	private initFollowUpPanel(): void {
 		this.followUpPanel = document.getElementById( 'followUpPanel' ) as HTMLElement;
+	}
+
+	private renderPromptSelection(
+		label: string,
+		options: unknown[],
+		selectionType: 'single' | 'multiple'
+	): void {
+		const normalizedOptions = options || [];
+		const inputType = selectionType === 'multiple' ? 'checkbox' : 'radio';
+		const prompt = new Message( label, new Date().toISOString() );
+		prompt.addClass( 'received' );
+		prompt.addClass( 'prompt-message' );
+
+		const controls = document.createElement( 'div' );
+		controls.classList.add( 'prompt-controls' );
+
+		const optionsContainer = document.createElement( 'div' );
+		optionsContainer.classList.add( 'prompt-options' );
+		controls.appendChild( optionsContainer );
+
+		const hasSelectableOptions = normalizedOptions.length > 0;
+		const inputName = `chatbot-prompt-${ this.promptInputNameSuffix++ }`;
+		normalizedOptions.forEach( ( option: PromptOption ) => {
+			const optionLabel = document.createElement( 'label' );
+			optionLabel.classList.add( 'prompt-option' );
+
+			const input = document.createElement( 'input' );
+			input.type = inputType;
+			input.name = inputName;
+			input.value = option.data;
+			optionLabel.appendChild( input );
+			optionLabel.appendChild( document.createTextNode( option.label ) );
+
+			optionsContainer.appendChild( optionLabel );
+		} );
+
+		const confirmButton = document.createElement( 'button' );
+		confirmButton.classList.add(
+			'cdx-button',
+			'cdx-button--action-progressive',
+			'cdx-button--weight-primary',
+			'prompt-confirm-button'
+		);
+		confirmButton.type = 'button';
+		confirmButton.textContent = mw.message( 'chatbot-prompt-confirm-button-label' ).text();
+		confirmButton.disabled = hasSelectableOptions;
+
+		const updateConfirmState = (): void => {
+			if ( !hasSelectableOptions ) {
+				confirmButton.disabled = false;
+				return;
+			}
+			confirmButton.disabled = !optionsContainer.querySelector( 'input:checked' );
+		};
+
+		optionsContainer.addEventListener( 'change', updateConfirmState );
+		updateConfirmState();
+
+		confirmButton.addEventListener( 'click', () => {
+			const selectedOptions = Array.from( optionsContainer.querySelectorAll<HTMLInputElement>( 'input:checked' ) )
+				.map( ( input ) => input.value );
+
+			if ( selectedOptions.length === 0 ) {
+				return;
+			}
+			this.emit( Dom.EVENT_SEND_MESSAGE, selectedOptions.join( ', ' ) );
+			optionsContainer
+				.querySelectorAll<HTMLInputElement>( 'input' )
+				.forEach( ( input ) => {
+					input.disabled = true;
+				} );
+			confirmButton.disabled = true;
+			prompt.addClass( 'prompt-answered' );
+		} );
+
+		controls.appendChild( confirmButton );
+		prompt.appendToMessageContainer( controls );
+		this.appendMessage( prompt );
+		prompt.scrollToBottom();
+	}
+
+	private getPromptOptionField( option: object, fields: string[] ): string {
+		for ( const field of fields ) {
+			const value = ( option as Record<string, unknown> )[ field ];
+			if ( typeof value === 'string' && value !== '' ) {
+				return value;
+			}
+			if ( typeof value === 'number' || typeof value === 'boolean' ) {
+				return String( value );
+			}
+		}
+		return '';
 	}
 
 	public static scroll( element: HTMLElement, block: ScrollLogicalPosition = "start" ): void {
@@ -337,60 +348,11 @@ export default class Dom extends EventEmitter {
 		this.emit( Dom.EVENT_SEND_MESSAGE, this.messageInput.value );
 	}
 
-	private resizeChat(): void {
-		if ( !this.resizeDialog ) {
-			this.resizeDialog = new SizePopup( this.resizeButton.parentElement, this.resizeButton, this.mode );
-			this.resizeDialog.on( SizePopup.RESIZE, this.onResizeChat.bind( this ) );
-		}
-		this.resizeDialog.toggle();
-		this.resizeDialog.updateActive( this.mode );
-	}
-
-	private onResizeChat( mode: ChatSizeMode ): void {
-		this.setMode( mode );
-	}
-
-	private toggleContentAndChatSideBySide( active: boolean ): void {
-		if ( active ) {
-			document.body.classList.add( 'chatbot-medium-content-wrapper' );
-		} else {
-			document.body.classList.remove( 'chatbot-medium-content-wrapper' );
-		}
-	}
-
-	private onCloseChat(): void {
-		if ( !this.closeDialog ) {
-			this.closeDialog = new ClosePopup( this.closeButton.parentElement, this.closeButton );
-			this.closeDialog.on( ClosePopup.CLOSE, this.closeChat.bind( this ) );
-		}
-		this.closeDialog.toggle();
-	}
-
-	private closeChat(): void {
-		this.minimizeChat();
-		this.emit( Dom.EVENT_CLOSE_CHAT );
-	}
-
 	private onDismissError(): void {
 		this.errorMessageContainer.style.display = 'none';
 	}
 
 	private initDomElements(): void {
-		this.maximizeButton = document.getElementById( 'maximizeChat' ) as HTMLButtonElement;
-		this.maximizeButton.addEventListener( 'click', this.toggleChat.bind( this ) );
-		if ( this.browserStorage.getRunningSession() ) {
-			this.setChatButtonActive( true );
-		}
-
-		this.minimizeButton = document.getElementById( 'minimizeChat' ) as HTMLButtonElement;
-		this.minimizeButton.addEventListener( 'click', this.minimizeChat.bind( this ) );
-
-		this.resizeButton = document.getElementById( 'resizeChat' ) as HTMLButtonElement;
-		this.resizeButton.addEventListener( 'click', this.resizeChat.bind( this ) );
-
-		this.closeButton = document.getElementById( 'closeChat' ) as HTMLButtonElement;
-		this.closeButton.addEventListener( 'click', this.onCloseChat.bind( this ) );
-
 		this.sendButton = document.getElementById( 'sendMessage' ) as HTMLButtonElement;
 		this.sendButton.addEventListener( 'click', this.onSendMessage.bind( this ) );
 
@@ -415,11 +377,17 @@ export default class Dom extends EventEmitter {
 
 				this.messageInput.value = value.substring( 0, start ) + "\n" + value.substring( end );
 				this.messageInput.selectionStart = this.messageInput.selectionEnd = start + 1;
+				this.resizeMessageInput();
 				return;
 			}
 		} );
 
+		const autoGrow = this.messageInput.dataset.autogrow === 'true';
 		this.messageInput.addEventListener( "input", () => {
+			if ( autoGrow ) {
+				this.resizeMessageInput();
+				return;
+			}
 			if ( this.messageInput.scrollHeight < 80 ) {
 				return;
 			}
@@ -429,12 +397,18 @@ export default class Dom extends EventEmitter {
 		} );
 		// Make input not resizable.  By default 3 rows, max 6 rows, then scroll
 		this.messageInput.style.resize = 'none';
-		this.messageInput.setAttribute( 'rows', '3' );
+		this.messageInput.setAttribute( 'rows', autoGrow ? '1' : '3' );
+
+		const modeSelector = document.getElementById( 'modeSelector' );
+		if ( modeSelector ) {
+			modeSelector.querySelectorAll<HTMLElement>( '[data-mode]' ).forEach( ( option ) => {
+				option.addEventListener( 'click', () => this.setMessageMode( option.dataset.mode || 'fast' ) );
+			} );
+		}
 
 		this.chat = document.getElementById( 'chat' ) as HTMLElement;
 
 		this.chatContainer = document.getElementById( 'chatContainer' ) as HTMLElement;
-		this.chatContainer.classList.add( 'hidden' );
 
 		this.chatBody = document.getElementById( 'chatBody' ) as HTMLElement;
 		this.chatBody.addEventListener( "wheel", ( event ) => {
@@ -453,8 +427,6 @@ export default class Dom extends EventEmitter {
 		this.restoreSessionMessage = document.getElementById( 'restoreSessionMessage' ) as HTMLElement;
 		this.restoreSessionMessage.classList.add( 'hidden' );
 
-		this.mediumSizeContentWrapper = document.createElement( 'div' ) as unknown as HTMLElement;
-		this.mediumSizeContentWrapper.classList.add( 'chatbot-medium-content-wrapper' );
 
 		this.loadingIndicator = document.getElementById( 'loadingIndicator' ) as HTMLElement;
 		this.loadingIndicator.classList.add( 'hidden' );
