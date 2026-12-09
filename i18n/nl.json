@@ -6,7 +6,7 @@
 		]
 	},
 	"chatbot-desc": "ChatBot",
-	"chatbot-headline-text": "Chatbot",
+	"chatbot-headline-text": "Wiki-assistent",
 	"chatbot-input-placeholder": "Bericht verzenden",
 	"chatbot-send-button-title": "Verzenden",
 	"chatbot-export-button-title": "Chat exporteren",
@@ -25,7 +25,7 @@
 	"chatbot-restore-session-text": "Sessie herstellen",
 	"chatbot-reference-list-button": "Verwijzingen weergeven",
 	"chatbot-answer-processing": "Antwoord wordt verwerkt",
-	"chatbot-greeting": "Hallo, waar kan ik u mee helpen?",
+	"chatbot-greeting": "Hallo, ik ben een AI-assistent. Mijn antwoorden worden automatisch gegenereerd en er kunnen fouten in staan. Controleer de belangrijke informatie op de gekoppelde wiki-pagina’s. Hoe kan ik u helpen?",
 	"chatbot-api-error": "Fout: $1",
 	"chatbot-api-load-error": "Fout bij het laden van ChatBot: geen verbinding",
 	"chatbot-api-stream-error": "Streaming wordt niet ondersteund op deze server. Wijzig de instelling in de configuratie met de variabele $GLOBALS['wgChatBotBackendStreamingSupport'].",
