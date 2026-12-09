@@ -5,7 +5,7 @@
 		]
 	},
 	"chatbot-desc": "Bot de charla",
-	"chatbot-headline-text": "Bot de charla",
+	"chatbot-headline-text": "Asistente do wiki",
 	"chatbot-input-placeholder": "Enviar unha mensaxe",
 	"chatbot-send-button-title": "Enviar",
 	"chatbot-export-button-title": "Exportar a charla",
@@ -24,7 +24,7 @@
 	"chatbot-restore-session-text": "Restaurar a sesión",
 	"chatbot-reference-list-button": "Mostrar as referencias",
 	"chatbot-answer-processing": "Procesando a resposta",
-	"chatbot-greeting": "Ola, como podo axudar?",
+	"chatbot-greeting": "Ola, son un asistente de IA. As miñas respostas xéranse automaticamente e poden conter erros. Verifica a información importante nas páxinas de wiki ligadas. Como te podo axudar?",
 	"chatbot-api-error": "Erro: $1",
 	"chatbot-api-load-error": "Erro ao cargar o bot de charla: non hai conexión",
 	"chatbot-api-stream-error": "Neste servidor non se admite o fluxo de información. Modifica o parámetro na configuración coa variable «$GLOBALS['wgChatBotBackendStreamingSupport']».",
@@ -70,5 +70,6 @@
 	"chatbot-instance-status-days-until-reset": "O límite restablécese {{PLURAL:$1|nun día|en $1 días}}.",
 	"chatbot-external-error-token-limit-reached": "Acadouse o límite de crédito",
 	"chatbot-config-enable-search-summary-label": "Activar o resumo de procura xerado por IA",
-	"chatbot-config-enable-search-summary-help": "Engade un resumo xerado por IA con información relevante sobre o termo de procura"
+	"chatbot-config-enable-search-summary-help": "Engade un resumo xerado por IA con información relevante sobre o termo de procura",
+	"chatbot-ai-disclaimer": "As respostas xeradas por IA poden conter erros"
 }
