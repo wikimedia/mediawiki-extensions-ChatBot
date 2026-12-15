@@ -1,11 +1,12 @@
 {
 	"@metadata": {
 		"authors": [
-			"شاه زمان پټان"
+			"شاه زمان پټان",
+			"باران"
 		]
 	},
 	"chatbot-desc": "بنډارروباټ",
-	"chatbot-headline-text": "بنډارروباټ",
+	"chatbot-headline-text": "ويکي مرستيال",
 	"chatbot-input-placeholder": "يو پيغام لېږل",
 	"chatbot-send-button-title": "لېږل",
 	"chatbot-export-button-title": "بنډار بهرلېږل",
@@ -24,7 +25,7 @@
 	"chatbot-restore-session-text": "ناسته بيازېرمل",
 	"chatbot-reference-list-button": "سرچينې ښودل",
 	"chatbot-answer-processing": "ځواب په پروسس کې دی",
-	"chatbot-greeting": "سلام، زه تاسو سره څه مرسته کولی شم؟",
+	"chatbot-greeting": "سلام، زه د مصنوعي ځيرکتيا مرستيال يم. زما ځوابونه په خپلکاري ډول جوړېږي او ښايي تېروتنې ولري. مهرباني وکړئ په تړوني شوي ويکي مخونو کې مهم مالومات تاييد کړئ، چې زه مو څنگه مرسته کولی شم؟",
 	"chatbot-api-error": "تېروتنه: $1",
 	"chatbot-api-load-error": "د بنډارروباټ بارولو کې تېروتنه: نښلېدا نشته",
 	"chatbot-api-stream-error": "په دې پالنگر کې د ژوندي بهير ملاتړ نه کېږي. مهرباني وکړئ د $GLOBALS['wgChatBotBackendStreamingSupport']. اوښتگر سره په اوڼنو کې ترتيب بدل کړئ.",
