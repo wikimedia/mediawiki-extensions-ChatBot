@@ -32,8 +32,6 @@
 	"chatbot-restore-session-text": "Text offering the option to restore the previous session.",
 	"chatbot-reference-list-button": "Button text for showing references related to the chatbot's response.",
 	"chatbot-answer-processing": "Message displayed when the chatbot is processing the user's question.",
-	"chatbot-prompt-accept-option-label": "Label of the affirmative option in a yes/no prompt. Sent as the user message when selected.",
-	"chatbot-prompt-decline-option-label": "Label of the negative option in a yes/no prompt. Sent as the user message when selected.",
 	"chatbot-prompt-confirm-button-label": "Label text for the button that submits selected prompt options as the user's message.",
 	"chatbot-greeting": "Initial greeting message shown when the chat starts.",
 	"chatbot-api-error": "Error message shown when there is an issue loading the chatbot, with $1 representing a dynamic error message.\\n\\nParameters:\\n* $1 - Error message",
@@ -85,5 +83,7 @@
 	"chatbot-config-enable-search-summary-label": "Label for checkbox to enable AI generated search summary",
 	"chatbot-config-enable-search-summary-help": "Help text for checkbox to enable AI generated search summary",
 	"chatbot-ai-disclaimer": "Disclaimer text for AI generated answers, warning that they may contain errors",
+	"chatbot-prompt-accept-option-label": "Label of the affirmative option in a yes/no prompt. Sent as the user message when selected.",
+	"chatbot-prompt-decline-option-label": "Label of the negative option in a yes/no prompt. Sent as the user message when selected.",
 	"chatbot-task-run-error": "Error message when task cannot be run"
 }
