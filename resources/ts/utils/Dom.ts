@@ -221,7 +221,20 @@ export default class Dom extends EventEmitter {
 	}
 
 	public renderRadio( label: string, options: unknown[] = [] ): void {
+		if ( options.length === 2 ) {
+			this.renderPromptButtons( label, options as PromptOption[] );
+			return;
+		}
 		this.renderPromptSelection( label, options, 'single' );
+	}
+
+	public closePrompts(): void {
+		this.chatBody.querySelectorAll( '.prompt-message' ).forEach( ( prompt ) => {
+			prompt.classList.add( 'prompt-answered' );
+			prompt.querySelectorAll<HTMLInputElement | HTMLButtonElement>( 'input, button' ).forEach( ( control ) => {
+				control.disabled = true;
+			} );
+		} );
 	}
 
 	public renderFreeInput( label: string ): void {
@@ -250,6 +263,32 @@ export default class Dom extends EventEmitter {
 		this.followUpPanel = document.getElementById( 'followUpPanel' ) as HTMLElement;
 	}
 
+	private renderPromptButtons( label: string, options: PromptOption[] ): void {
+		const buttons = document.createElement( 'div' );
+		buttons.classList.add( 'prompt-buttons' );
+		options.forEach( ( option, index ) => {
+			const button = document.createElement( 'button' );
+			button.classList.add( 'cdx-button' );
+			if ( index === 0 ) {
+				button.classList.add( 'cdx-button--action-progressive', 'cdx-button--weight-primary' );
+			}
+			button.type = 'button';
+			button.textContent = option.label;
+			button.addEventListener( 'click', () => this.emit( Dom.EVENT_SEND_MESSAGE, option.data ) );
+			buttons.appendChild( button );
+		} );
+		this.appendPrompt( label, buttons );
+	}
+
+	private appendPrompt( label: string, controls: HTMLElement ): void {
+		const prompt = new Message( label, new Date().toISOString() );
+		prompt.addClass( 'received' );
+		prompt.addClass( 'prompt-message' );
+		prompt.appendToMessageContainer( controls );
+		this.appendMessage( prompt );
+		prompt.scrollToBottom();
+	}
+
 	private renderPromptSelection(
 		label: string,
 		options: unknown[],
@@ -257,10 +296,6 @@ export default class Dom extends EventEmitter {
 	): void {
 		const normalizedOptions = options || [];
 		const inputType = selectionType === 'multiple' ? 'checkbox' : 'radio';
-		const prompt = new Message( label, new Date().toISOString() );
-		prompt.addClass( 'received' );
-		prompt.addClass( 'prompt-message' );
-
 		const controls = document.createElement( 'div' );
 		controls.classList.add( 'prompt-controls' );
 
@@ -314,19 +349,10 @@ export default class Dom extends EventEmitter {
 				return;
 			}
 			this.emit( Dom.EVENT_SEND_MESSAGE, selectedOptions.join( ', ' ) );
-			optionsContainer
-				.querySelectorAll<HTMLInputElement>( 'input' )
-				.forEach( ( input ) => {
-					input.disabled = true;
-				} );
-			confirmButton.disabled = true;
-			prompt.addClass( 'prompt-answered' );
 		} );
 
 		controls.appendChild( confirmButton );
-		prompt.appendToMessageContainer( controls );
-		this.appendMessage( prompt );
-		prompt.scrollToBottom();
+		this.appendPrompt( label, controls );
 	}
 
 	private getPromptOptionField( option: object, fields: string[] ): string {

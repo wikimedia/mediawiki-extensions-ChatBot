@@ -135,6 +135,7 @@ class SpecialPageChatBot extends EventEmitter {
 		this.currentMessage = null;
 
 		this.dom.clearFollowUpOptions();
+		this.dom.closePrompts();
 		this.messageFactory.createSentMessage( message );
 		this.dom.clearMessageInput();
 		this.dom.disableSendMessages();
@@ -160,13 +161,17 @@ class SpecialPageChatBot extends EventEmitter {
 
 	private onStreamEventDelta( delta: string ): void {
 		if ( !this.currentMessage ) {
-			this.currentMessage = this.messageFactory.createReceivedMessage();
-			this.currentMessage.startStreaming();
-			this.currentMessage.on( MessageReceived.STREAM_FINISHED_EVENT, this.onStreamFinished.bind( this ) );
-			this.dom.setAnswerIsBeingProcessedMessage( false );
+			this.startReceivedMessage();
 		}
 
 		this.currentMessage.appendText( delta );
+	}
+
+	private startReceivedMessage(): void {
+		this.currentMessage = this.messageFactory.createReceivedMessage();
+		this.currentMessage.startStreaming();
+		this.currentMessage.on( MessageReceived.STREAM_FINISHED_EVENT, this.onStreamFinished.bind( this ) );
+		this.dom.setAnswerIsBeingProcessedMessage( false );
 	}
 
 	private onPrompt( data ): void {
@@ -195,7 +200,10 @@ class SpecialPageChatBot extends EventEmitter {
 
 	private finalizeStreamEvent( response: ChatHistoryAiMessage ): void {
 		if ( !this.currentMessage ) {
-			return;
+			if ( !response.content ) {
+				return;
+			}
+			this.startReceivedMessage();
 		}
 
 		this.dom.showFollowUpOptions( response.follow_up_questions );

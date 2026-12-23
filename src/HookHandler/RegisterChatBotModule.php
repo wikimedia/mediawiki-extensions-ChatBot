@@ -46,6 +46,7 @@ class RegisterChatBotModule implements ResourceLoaderRegisterModulesHook {
 				'chatbot-api-load-error',
 				'chatbot-api-stream-error',
 				'chatbot-answer-processing',
+				'chatbot-prompt-confirm-button-label',
 				'chatbot-missing-config',
 				'chatbot-api-references-not-found-error',
 				'chatbot-reference-list-button',

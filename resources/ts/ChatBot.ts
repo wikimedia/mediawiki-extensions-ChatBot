@@ -76,6 +76,7 @@ export default class ChatBot {
 		this.currentMessage = null;
 
 		this.dom.clearFollowUpOptions();
+		this.dom.closePrompts();
 
 		this.messageFactory.createSentMessage( message );
 
@@ -103,13 +104,17 @@ export default class ChatBot {
 
 	private onStreamEventDelta( delta: string ): void {
 		if ( !this.currentMessage ) {
-			this.currentMessage = this.messageFactory.createReceivedMessage();
-			this.currentMessage.startStreaming();
-			this.currentMessage.on( MessageReceived.STREAM_FINISHED_EVENT, this.onStreamFinished.bind( this ) );
-			this.dom.setAnswerIsBeingProcessedMessage( false );
+			this.startReceivedMessage();
 		}
 
 		this.currentMessage.appendText( delta );
+	}
+
+	private startReceivedMessage(): void {
+		this.currentMessage = this.messageFactory.createReceivedMessage();
+		this.currentMessage.startStreaming();
+		this.currentMessage.on( MessageReceived.STREAM_FINISHED_EVENT, this.onStreamFinished.bind( this ) );
+		this.dom.setAnswerIsBeingProcessedMessage( false );
 	}
 
 	protected onPrompt( data ): void {
@@ -140,7 +145,10 @@ export default class ChatBot {
 
 	private finalizeStreamEvent( response: ChatHistoryAiMessage ): void {
 		if ( !this.currentMessage ) {
-			return;
+			if ( !response.content ) {
+				return;
+			}
+			this.startReceivedMessage();
 		}
 
 		this.dom.showFollowUpOptions( response.follow_up_questions );

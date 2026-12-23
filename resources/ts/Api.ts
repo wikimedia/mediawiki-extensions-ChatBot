@@ -177,17 +177,19 @@ export default class Api extends EventEmitter {
 
 		if ( data.eventType === 'metadata' ) {
 			// This is a metadata packet, containing session_id and other metadata, happens at the end of the stream
-			this.streamMetadata[ data.streamId ] = data.metadata;
 			this.emit( Api.EVENT_SESSION_AVAILABLE, data.metadata.session_id );
 			this.runningSessionId = data.metadata.session_id;
 			if ( data.metadata.status === 'failed' ) {
 				this.emit( Api.EVENT_STREAM_ERROR, data.metadata.reason );
 				return;
 			}
+			this.streamMetadata[ data.streamId ] = data.metadata;
 		} else if ( data.eventType === 'streamEnd' || data.eventType === 'end' ) {
 			// "Publish" the message
 			if ( this.streamMetadata[ data.streamId ] ) {
 				const metadata = this.streamMetadata[ data.streamId ];
+				// Both "end" and "streamEnd" arrive for the same stream, only the first one counts
+				delete this.streamMetadata[ data.streamId ];
 				this.emit( Api.EVENT_SOCKET_MESSAGE, this.processQueryAnswer( {
 					status: metadata.status,
 					session_id: metadata.session_id,

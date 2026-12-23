@@ -534,7 +534,14 @@ body.chat-medium-content-wrapper {
 					align-self: flex-start;
 				}
 
-				&.prompt-answered .prompt-confirm-button {
+				.prompt-buttons {
+					display: flex;
+					gap: @spacing-s;
+					margin-top: @spacing-xs;
+				}
+
+				&.prompt-answered .prompt-confirm-button,
+				&.prompt-answered .prompt-buttons {
 					display: none;
 				}
 			}
