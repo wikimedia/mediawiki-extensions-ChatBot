@@ -54,6 +54,7 @@ export default class BrowserSessionManager extends EventEmitter {
 			if ( sessionId !== this.sessionId ) {
 				this.sessionId = sessionId;
 				this.browserStorage.setRunningSession( sessionId );
+				this.browserStorage.setMessageMode( this.dom.getMessageMode(), sessionId );
 				this.dom.setChatButtonActive( true );
 			}
 		} );
@@ -62,6 +63,9 @@ export default class BrowserSessionManager extends EventEmitter {
 		this.dom.on( PopupDom.EVENT_OPEN_CHAT, this.restoreSession.bind( this ) );
 		this.dom.on( PopupDom.EVENT_MINIMIZE_CHAT, () => this.historyInitialized = false );
 		this.dom.on( PopupDom.EVENT_CLOSE_CHAT, this.clearSession.bind( this ) );
+		this.dom.on( Dom.EVENT_MESSAGE_MODE_SELECTED, ( mode: string ) => {
+			this.browserStorage.setMessageMode( mode, this.sessionId );
+		} );
 
 		this.init();
 	}
@@ -100,6 +104,7 @@ export default class BrowserSessionManager extends EventEmitter {
 
 	private async restoreSession(): Promise<void> {
 		const sessionId = await this.initSessionId();
+		this.dom.setMessageMode( this.browserStorage.getMessageMode( sessionId ) );
 		this.dom.disableSendMessages();
 		this.dom.showRestoreSessionMessage();
 		this.api.connect( sessionId );

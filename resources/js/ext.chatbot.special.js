@@ -11,14 +11,20 @@ $( async () => {
 	}
 	$( '#oojsplus-skeleton-cnt' ).remove();
 
+	const chatbot = ext.chatbot.specialPageChatBot;
+	const contextPage = $chatbot[0].dataset.contextPage || null;
+	let sessionId = $chatbot[0].dataset.session || null;
+	if ( !sessionId && !contextPage && chatbot ) {
+		sessionId = chatbot.getRunningSession();
+	}
+
 	const panel = new ext.chatbot.ui.AssistantPanel( {
-		sessionId: $chatbot[0].dataset.session || null,
-		contextPage: $chatbot[0].dataset.contextPage || null,
+		sessionId: sessionId,
+		contextPage: contextPage,
 		queryMode: $chatbot[0].dataset.mode || null
 	} );
 	$chatbot.html( panel.$element );
 
-	const chatbot = ext.chatbot.specialPageChatBot;
 	const $contextPicker = $( '#chatContextPicker' );
 	if ( chatbot && $contextPicker.length ) {
 		const contextPicker = new OOJSPlus.ui.widget.TitleMultiselectWidget( {

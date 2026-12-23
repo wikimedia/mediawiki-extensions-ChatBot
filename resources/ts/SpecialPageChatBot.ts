@@ -1,6 +1,7 @@
 import EventEmitter from "events";
 import MessageFactory from "./utils/MessageFactory";
 import Dom from "./utils/Dom";
+import BrowserStorage from "./utils/BrowserStorage";
 import MessageReceived from "./model/MessageReceived";
 import { ChatHistoryAiMessage, ChatHistoryMessage, Role } from "./BrowserSessionManager";
 import ChatbotApi from "./Api";
@@ -25,6 +26,8 @@ class SpecialPageChatBot extends EventEmitter {
 
 	private messageFactory: MessageFactory;
 
+	private browserStorage: BrowserStorage = new BrowserStorage();
+
 	private currentMessage: MessageReceived;
 
 	private historyInitialized: boolean = false;
@@ -42,9 +45,6 @@ class SpecialPageChatBot extends EventEmitter {
 		this.dom = new Dom();
 		this.messageFactory = new MessageFactory( this.dom );
 		this.api = new ChatbotApi( serviceUrl );
-		if ( this.queryMode ) {
-			this.dom.setMessageMode( this.queryMode );
-		}
 
 		this.init();
 	}
@@ -53,6 +53,9 @@ class SpecialPageChatBot extends EventEmitter {
 		this.dom.on( Dom.EVENT_SEND_MESSAGE, this.sendMessage.bind( this ) );
 		this.dom.on( Dom.EVENT_FOLLOWUP, this.sendMessage.bind( this ) );
 		this.dom.on( Dom.EVENT_MOUSE_WHEEL_USED, this.setAutoScrolling.bind( this ) );
+		this.dom.on( Dom.EVENT_MESSAGE_MODE_SELECTED, ( mode: string ) => {
+			this.browserStorage.setMessageMode( mode, this.sessionId );
+		} );
 
 		this.api.on( ChatbotApi.EVENT_ERROR, this.onSocketError.bind( this ) );
 		this.api.on( ChatbotApi.EVENT_SOCKET_CLOSED, this.onSocketClose.bind( this ) );
@@ -67,6 +70,10 @@ class SpecialPageChatBot extends EventEmitter {
 
 	public setContextPages( titles: string[] ): void {
 		this.contextPages = titles || [];
+	}
+
+	public getRunningSession(): string {
+		return this.browserStorage.getRunningSession();
 	}
 
 	public mount( container: HTMLElement ): void {
@@ -89,7 +96,8 @@ class SpecialPageChatBot extends EventEmitter {
 		this.dom.disableSendMessages();
 		this.dom.showRestoreSessionMessage();
 		//this.sessions.setSelectedSession( this.sessionId );
-		this.syncUrlSession( this.sessionId );
+		this.syncSession( this.sessionId );
+		this.restoreMessageMode();
 
 		await this.api.disconnect();
 		await this.api.connect( this.sessionId );
@@ -107,7 +115,7 @@ class SpecialPageChatBot extends EventEmitter {
 
 	private onConnectionError(): void {
 		this.sessionId = '';
-		this.syncUrlSession( '' );
+		this.syncSession( '' );
 	}
 
 	private onSessionAvailable( sessionId: string ): void {
@@ -115,7 +123,8 @@ class SpecialPageChatBot extends EventEmitter {
 			return;
 		}
 		this.sessionId = sessionId;
-		this.syncUrlSession( sessionId );
+		this.syncSession( sessionId );
+		this.browserStorage.setMessageMode( this.dom.getMessageMode(), sessionId );
 		this.emit( SpecialPageChatBot.EVENT_SESSION_AVAILABLE, sessionId );
 	}
 
@@ -131,8 +140,7 @@ class SpecialPageChatBot extends EventEmitter {
 		this.dom.disableSendMessages();
 		this.dom.setAnswerIsBeingProcessedMessage( true );
 
-		const mode = this.dom.getMessageMode() || this.queryMode || 'fast';
-		await this.api.sendMessage( message, this.sessionId, mode, this.contextPages );
+		await this.api.sendMessage( message, this.sessionId, this.dom.getMessageMode(), this.contextPages );
 	}
 
 	private receiveMessage( message: ChatHistoryAiMessage ): void {
@@ -280,13 +288,28 @@ class SpecialPageChatBot extends EventEmitter {
 		this.currentMessage.preventScrolling();
 	}
 
-	private syncUrlSession( sessionId: string ): void {
+	private restoreMessageMode(): void {
+		// The mode from the URL only counts for the first chat shown
+		if ( [ 'fast', 'agent' ].includes( this.queryMode ) ) {
+			this.browserStorage.setMessageMode( this.queryMode, this.sessionId );
+		}
+		this.queryMode = '';
+		this.dom.setMessageMode( this.browserStorage.getMessageMode( this.sessionId ) );
+	}
+
+	/**
+	 * Keep the current chat in the URL, for a reload, and in the storage, for the popup on other pages
+	 */
+	private syncSession( sessionId: string ): void {
 		const url = new URL( window.location.href );
 		if ( sessionId ) {
 			url.searchParams.set( 'session_id', sessionId );
+			this.browserStorage.setRunningSession( sessionId );
 		} else {
 			url.searchParams.delete( 'session_id' );
+			this.browserStorage.deleteCurrentSession();
 		}
+		url.searchParams.delete( 'mode' );
 		window.history.replaceState( {}, '', url.toString() );
 	}
 

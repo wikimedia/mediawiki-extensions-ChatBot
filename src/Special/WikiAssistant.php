@@ -35,7 +35,7 @@ class WikiAssistant extends OOJSSpecialPage {
 	protected function doExecute( $subPage ) {
 		$session = $this->getRequest()->getText( 'session_id', null );
 		$contextPage = $this->getRequest()->getText( 'page', null );
-		$mode = $this->getRequest()->getText( 'mode', 'fast' );
+		$mode = $this->getRequest()->getText( 'mode' );
 
 		if ( $contextPage ) {
 			$contextTitle = $this->titleFactory->newFromText( $contextPage );

@@ -12,6 +12,8 @@ export default class BrowserStorage {
 
 	public static readonly MAXIMIZED_STORAGE_KEY = 'chatBotMaximized';
 
+	public static readonly MESSAGE_MODE_STORAGE_KEY = 'chatBotMessageMode';
+
 	public getMaximizedState(): boolean {
 		return !!localStorage.getItem( BrowserStorage.MAXIMIZED_STORAGE_KEY );
 	}
@@ -38,8 +40,25 @@ export default class BrowserStorage {
 		return localStorage.setItem( BrowserStorage.MODE_STORAGE_KEY, mode );
 	}
 
+	/**
+	 * Mode (fast/agent) of the given chat, or the last used one if the chat has none yet
+	 */
+	public getMessageMode( sessionId: string ): string {
+		const modes = this.getStoredObject( BrowserStorage.MESSAGE_MODE_STORAGE_KEY );
+		return modes[ sessionId ] || modes[ 'last' ] || 'fast';
+	}
+
+	public setMessageMode( mode: string, sessionId: string ): void {
+		const modes = this.getStoredObject( BrowserStorage.MESSAGE_MODE_STORAGE_KEY );
+		modes[ 'last' ] = mode;
+		if ( sessionId ) {
+			modes[ sessionId ] = mode;
+		}
+		localStorage.setItem( BrowserStorage.MESSAGE_MODE_STORAGE_KEY, JSON.stringify( modes ) );
+	}
+
 	public getRunningSession(): string | null {
-		const sessionData = this.getRawSessionData();
+		const sessionData = this.getStoredObject( BrowserStorage.SESSION_STORAGE_KEY );
 		const identifier = this.getCurrentSessionIdentifier();
 		if ( identifier in sessionData ) {
 			return sessionData[ identifier ];
@@ -48,27 +67,27 @@ export default class BrowserStorage {
 	}
 
 	public setRunningSession( id: string ): void {
-		const sessionData = this.getRawSessionData();
+		const sessionData = this.getStoredObject( BrowserStorage.SESSION_STORAGE_KEY );
 		sessionData[ this.getCurrentSessionIdentifier() ] = id;
 		localStorage.setItem( BrowserStorage.SESSION_STORAGE_KEY, JSON.stringify( sessionData ) );
 	}
 
-	private getRawSessionData() {
-		let sessionData = {};
-		const raw = localStorage.getItem( BrowserStorage.SESSION_STORAGE_KEY );
+	private getStoredObject( key: string ) {
+		let storedObject = {};
+		const raw = localStorage.getItem( key );
 		try {
 			const data = raw && raw !== 'null' && raw !== 'undefined' ? JSON.parse( raw ) : {};
 			if ( typeof data === 'object' ) {
-				sessionData = data;
+				storedObject = data;
 			}
 		} catch ( e ) {
 			// NOOP
 		}
-		return sessionData;
+		return storedObject;
 	}
 
 	public deleteCurrentSession(): void {
-		const sessionData = this.getRawSessionData();
+		const sessionData = this.getStoredObject( BrowserStorage.SESSION_STORAGE_KEY );
 		const identifier = this.getCurrentSessionIdentifier();
 		if ( identifier in sessionData ) {
 			delete sessionData[ identifier ];

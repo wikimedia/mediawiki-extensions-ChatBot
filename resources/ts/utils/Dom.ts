@@ -19,6 +19,8 @@ export default class Dom extends EventEmitter {
 
 	public static readonly EVENT_FOLLOWUP: string = "followup";
 
+	public static readonly EVENT_MESSAGE_MODE_SELECTED: string = "messageModeSelected";
+
 	protected chat: HTMLElement;
 
 	protected chatBody: HTMLElement;
@@ -402,7 +404,10 @@ export default class Dom extends EventEmitter {
 		const modeSelector = document.getElementById( 'modeSelector' );
 		if ( modeSelector ) {
 			modeSelector.querySelectorAll<HTMLElement>( '[data-mode]' ).forEach( ( option ) => {
-				option.addEventListener( 'click', () => this.setMessageMode( option.dataset.mode || 'fast' ) );
+				option.addEventListener( 'click', () => {
+					this.setMessageMode( option.dataset.mode || 'fast' );
+					this.emit( Dom.EVENT_MESSAGE_MODE_SELECTED, this.selectedMessageMode );
+				} );
 			} );
 		}
 
