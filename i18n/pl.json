@@ -5,7 +5,7 @@
 			"PanWor"
 		]
 	},
-	"chatbot-desc": "CzatBot",
+	"chatbot-desc": "Czatbot",
 	"chatbot-headline-text": "Asystent wiki",
 	"chatbot-input-placeholder": "Wyślij wiadomość",
 	"chatbot-send-button-title": "Wyślij",
@@ -27,9 +27,9 @@
 	"chatbot-answer-processing": "Odpowiedź jest przetwarzana",
 	"chatbot-greeting": "Cześć, jestem asystentem SI. Moje odpowiedzi są generowane automatycznie i mogą zawierać błędy. Sprawdzaj wszelkie ważne informacje na podanych stronach wiki. W czym mogę Ci pomóc?",
 	"chatbot-api-error": "Błąd: $1",
-	"chatbot-api-load-error": "Błąd wczytywania CzatBota: brak połączenia",
+	"chatbot-api-load-error": "Błąd wczytywania Czatbota: brak połączenia",
 	"chatbot-api-stream-error": "Ten serwer nie obsługuje funkcji strumieniowania. Zmień ustawienie w pliku konfiguracyjnym za pomocą zmiennej $GLOBALS['wgChatBotBackendStreamingSupport'].",
-	"chatbot-missing-config": "Błąd wczytywania CzatBota: brak pliku konfiguracyjnego",
+	"chatbot-missing-config": "Błąd wczytywania Czatbota: brak pliku konfiguracyjnego",
 	"chatbot-pdf-title": "Eksportuj PDF‑a",
 	"chatbot-pdf-banner-text": "Uwaga: Tę odpowiedź wygenerowała SI. Może zawierać błędy i należy ją sprawdzić.",
 	"chatbot-api-references-not-found-error": "Nie znaleziono przypisów $1 w dokumentach",
